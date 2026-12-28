@@ -6,7 +6,7 @@ year = 1996
 serial = "SLUS-00152"
 region = "USA (NTSC)"
 languages = ["en"]
-summary = "Tomb Raider, from your own disc."
+summary = "Tomb Raider (PlayStation, 1996) as a native program, with its CD music and HD textures made from your own disc."
 saves = "saves` / `build-release/saves"
 after_build = ["Confirm BIOS and Disc", "PLAY"]
 
@@ -32,13 +32,32 @@ memory = ""
 measured_on = ""
 
 [systems]
-macos = "not tested"
+macos = "script played (Apple Silicon)"
 windows = "not tested"
 linux = "not tested"
 
 [[status]]
-area = "The whole game"
+area = "First level (Caves)"
+state = "Starts, moves and fires; not played to its end"
+
+[[status]]
+area = "Sound and CD music"
+state = "Heard by the script"
+
+[[status]]
+area = "Memory card"
+state = "Saved, then loaded after a restart"
+
+[[status]]
+area = "HD textures"
+state = "Made from the disc; seen in the Caves"
+
+[[status]]
+area = "The other levels"
 state = "Not tested yet"
 
 [[known_issues]]
-text = "Not built or played yet."
+text = "Early version: no person has played it, and a real controller is not tested."
+
+[[known_issues]]
+text = "With HD textures, the grain of the snow gets soft marks that the original does not have."
