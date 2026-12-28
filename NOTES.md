@@ -38,7 +38,7 @@
 ## Black screen after Start Game: psxrecomp's GetlocP (2026-12-28)
 
 - TOMBRAID.EXE's music code (state at `gp+10372`, around 0x800593B4-0x80059640): SeekP to the track, then GetlocP until it answers that track with index 0
-  ten times, and only then Play. psxrecomp answered track 1, index 1 whenever the drive was stopped: the game waited for ever (`tools/run/diag.py`).
+  ten times, and only then Play. psxrecomp answered track 1, index 1 whenever the drive was stopped: the game waited for ever.
 - Fixed in the engine: `psxrecomp` kit-common-next 042dc5e (pinned), test `test_cdrom_getlocp_track`.
 - Proven the same day (SKYNET, a blind CROSS route, debug run): film, loading screen, then Caves with Lara; CD state 0x82 (playing) over at least samples 31-49;
   audio taps `cd_in` 3,633,053 audible frames of 7,113,620, `spu_out` 2,787,047 of 11,677,220, `host` 2,607,954; 0 underruns; 0 unknown dispatches.
