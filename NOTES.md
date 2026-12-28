@@ -70,3 +70,15 @@ tools/heavy_lock.sh tombraider1-build tools/run/build.sh
 tools/heavy_lock.sh tombraider1-first tools/run/run.sh build-release tools/run/first_run.py
 tools/heavy_lock.sh tombraider1-route tools/run/caves.sh
 ```
+
+## HD textures (DualPass, C73)
+
+A level file holds 13 pages of 4bpp textures (256x256, uploaded raw), then 1024 palettes of 16 colours; faces and sprites are 16-byte records
+(tools/assets/tr1_textures.py). tools/assets/tr1_hdpack.py makes the pack from the player's disc: 14,530 names, 6,540 drawings, 698 MB, 102 s on
+SKYNET (M6). The mod tr1.hd-textures makes it before the start and loads it.
+
+Measured in the Caves (tools/run/hd.sh, 30 s standing at the start): 426,022 of 582,705 texture draws replaced, 73.1 %, unknown code 0,
+sound underruns 0. In one frame's polygons (tools/study/prims.py, 912 textured): 637 (69.8 %) inside a rectangle of the pack, 257 (28.2 %) use a
+single texel as a flat colour (palettes 244-246: nothing to redraw), 18 (2.0 %) from pages or palettes outside the level's. Not checked: other
+levels, the title and inventory screens, the look of the pictures and tile seams.
+

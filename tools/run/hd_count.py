@@ -13,6 +13,7 @@ q = b.get('draw_queries', 0) - a.get('draw_queries', 0); n = b.get('applied_draw
 say(f'over 1800 VBlanks: {n} of {q} texture draws replaced ({100 * n / max(q, 1):.1f} %)')
 print('dump on', call('hd_textures', dump=1).get('ok'))       # the names the game asks for, to compare with the pack's (hd.sh)
 frames(1800); h = seen(); say('dumping', {k: h.get(k) for k in ('dumped_textures', 'pending_dump_sources')}); call('hd_textures', dump=0); frames(600)
+open(f'{W}/logs/hd-ram.bin', 'wb').write(ram(0x80000000, 0x200000))      # game data, ignored: for tools/study/prims.py
 report()
 if not n: fail('the HD pack replaced nothing')
 print('ROUTE OK')
