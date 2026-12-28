@@ -89,3 +89,15 @@ over 120 VBlanks with it, 0 without): no seam seen between tiles; footprints and
 soft leaf-like marks that the original does not have. The tool is the common one (hdtool/dualpass.py, no setting for grain): not changed here.
 Switching the pack on or off during a game replaces nothing until the level uploads its textures again.
 
+Scene by scene (tools/run/hd_scenes.sh, docs/hd-coverage.json, applied / textured draws): films at the start 0 %, title with ring and passport
+7.8 % (its background is a full screen picture), Caves standing 73.1 %, inventory 28.8 % (behind it, the screen of the game again), Caves running
+and firing 82.2 %. Unknown code 0, sound underruns 0.
+
+## The 0.1.0 proofs (2026-12-28, scripts on a Mac mini M6)
+
+- Title, Load Game (tools/run/title.py): the passport's Load Game lists Caves and City of Vilcabamba and loads the save made at the end of the Caves
+  (pictures looked at; the script's own assertion expects a save made in the Caves).
+- End of the Caves (tools/run/end.py): Lara is moved to the finish square by a memory write; the statistics, the save screen, the loading and City of
+  Vilcabamba follow.
+- Film (tools/run/film.sh): 30 s from New Game, 4x, HD textures, 900 pictures, sound of the same play, unknown code 0.
+
