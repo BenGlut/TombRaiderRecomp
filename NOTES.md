@@ -80,5 +80,10 @@ SKYNET (M6). The mod tr1.hd-textures makes it before the start and loads it.
 Measured in the Caves (tools/run/hd.sh, 30 s standing at the start): 426,022 of 582,705 texture draws replaced, 73.1 %, unknown code 0,
 sound underruns 0. In one frame's polygons (tools/study/prims.py, 912 textured): 637 (69.8 %) inside a rectangle of the pack, 257 (28.2 %) use a
 single texel as a flat colour (palettes 244-246: nothing to redraw), 18 (2.0 %) from pages or palettes outside the level's. Not checked: other
-levels, the title and inventory screens, the look of the pictures and tile seams.
+levels, the title and inventory screens.
+
+Look at 4x (tools/run/hd_look.sh, two views at the start of the Caves, one run with the pack and one without; 28,397 and 53,376 draws replaced
+over 120 VBlanks with it, 0 without): no seam seen between tiles; footprints and ice come out smoother; the AI pass turns the grain of the snow into
+soft leaf-like marks that the original does not have. The tool is the common one (hdtool/dualpass.py, no setting for grain): not changed here.
+Switching the pack on or off during a game replaces nothing until the level uploads its textures again.
 
