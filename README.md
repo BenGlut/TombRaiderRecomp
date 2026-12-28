@@ -1,5 +1,7 @@
 <h1 align="center">Tomb Raider Recompiled</h1>
 
+<p align="center"><img src="docs/logo.svg" width="420" alt=""></p>
+
 <p align="center">
   <b>The 1996 PlayStation adventure, running as a native program on your computer.</b><br>
   The music of the disc, HD textures made on your computer, no BIOS to find. Built from <i>your own</i> disc.
