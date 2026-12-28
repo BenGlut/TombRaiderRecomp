@@ -3,7 +3,8 @@
   "game_id": "SLUS-00152",
   "_comment": [
     "The boot program SLUS_001.52 is a small loader. MAIN.EXE (0x80018000: FMV\\ and title files, loads TOMBRAID.EXE)",
-    "and TOMBRAID.EXE (0x80010000, over the loader: the game) are whole programs of the disc, placed by their own PS-X headers."
+    "and TOMBRAID.EXE (0x80010000, over the loader: the game) are whole programs of the disc, placed by their own PS-X headers.",
+    "Three records, not two: the extractor cuts TOMBRAID.EXE at 0x80015000, the end of the boot loader (0x5000 below it, 0x75000 above)."
   ],
   "disc_hashes": {
     "sha256": "737e3182fb128c9f9f23935967e96263f9e1fd2db0541faff4a9297779580593"
@@ -14,7 +15,7 @@
       "files": ["MAIN.EXE", "TOMBRAID.EXE"]
     }
   ],
-  "expected_records": 2,
+  "expected_records": 3,
   "static_output": "generated/overlays_static.c",
   "generic_exclude_files": [
     {
