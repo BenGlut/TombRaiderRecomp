@@ -68,6 +68,13 @@
         "PSX.EXE"
       ],
       "reason": "byte-identical copy of the boot program SLUS_001.52, which is translated as the main program"
+    },
+    {
+      "files": [
+        "MAIN.EXE",
+        "TOMBRAID.EXE"
+      ],
+      "reason": "named above as code extents; the generic detector would add them a second time, whole, data included"
     }
   ]
 }
