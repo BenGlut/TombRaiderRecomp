@@ -27,9 +27,9 @@ windows = []
 linux = ["cmake", "ninja", "python3 (3.11 or newer)", "gcc/g++ or clang"]
 
 [build]
-time = ""
+time = "2 to 4 minutes"
 memory = ""
-measured_on = ""
+measured_on = "Apple Silicon Mac (M6)"
 
 [systems]
 macos = "script played (Apple Silicon)"
@@ -38,7 +38,7 @@ linux = "not tested"
 
 [[status]]
 area = "First level (Caves)"
-state = "Starts, moves and fires; not played to its end"
+state = "Explored; its end and the next level reached by moving to the exit"
 
 [[status]]
 area = "Sound and CD music"
@@ -46,11 +46,11 @@ state = "Heard by the script"
 
 [[status]]
 area = "Memory card"
-state = "Saved, then loaded after a restart"
+state = "Saved, then loaded after a restart, also from the title menu"
 
 [[status]]
 area = "HD textures"
-state = "Made from the disc; seen in the Caves"
+state = "Levels, made from the disc; seen in the Caves"
 
 [[status]]
 area = "The other levels"
@@ -61,3 +61,6 @@ text = "Early version: no person has played it, and a real controller is not tes
 
 [[known_issues]]
 text = "With HD textures, the grain of the snow gets soft marks that the original does not have."
+
+[[known_issues]]
+text = "Cutscenes and loading screens keep their original pictures."

@@ -1,10 +1,52 @@
 <h1 align="center">Tomb Raider Recompiled</h1>
 
-<p align="center"><img src="docs/logo.svg" width="420" alt=""></p>
-
 <p align="center">
   <b>The 1996 PlayStation adventure, running as a native program on your computer.</b><br>
   The music of the disc, HD textures made on your computer, no BIOS to find. Built from <i>your own</i> disc.
+</p>
+
+<p align="center">
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider/"><img src="docs/readme/site.svg" width="460" alt="Visit the game page: videos, features and install guide"></a>
+</p>
+
+<p align="center">
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider/install/macos/"><img src="docs/readme/macos.svg" height="44" alt="Install on macOS"></a>
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider/install/windows/"><img src="docs/readme/windows.svg" height="44" alt="Install on Windows"></a>
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider/install/linux/"><img src="docs/readme/linux.svg" height="44" alt="Install on Linux"></a>
+  <a href="https://discord.gg/Ad9BwSzctP"><img src="docs/readme/discord.svg" height="44" alt="Join the Discord"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/BenGlut/TombRaiderRecomp/releases/latest"><img src="https://img.shields.io/github/v/release/BenGlut/TombRaiderRecomp?label=version&color=2f9fe0" alt="Latest version"></a>
+  <a href="https://github.com/BenGlut/TombRaiderRecomp/releases"><img src="https://img.shields.io/github/downloads/BenGlut/TombRaiderRecomp/total?color=555" alt="Downloads"></a>
+</p>
+
+<p align="center">
+  <img src="docs/readme/hero.webp" alt="Lara runs through the snow of the Caves, guns drawn" width="760">
+</p>
+
+<p align="center"><sub>Recorded from this port, played by a script: every picture of the game, 4x the resolution of the console, HD textures on.</sub></p>
+
+<div align="center">
+
+| <img src="docs/readme/start.svg" width="36" height="36" alt=""> | <img src="docs/readme/hd.svg" width="36" height="36" alt=""> | <img src="docs/readme/resolution.svg" width="36" height="36" alt=""> | <img src="docs/readme/played.svg" width="36" height="36" alt=""> |
+|:---:|:---:|:---:|:---:|
+| **No BIOS to find** | **HD textures** | **High resolution** | **Music from your disc** |
+
+</div>
+
+<p align="center">
+  The guide in your language:
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/games/tomb-raider/">English</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/fr/games/tomb-raider/">Français</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/de/games/tomb-raider/">Deutsch</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/es/games/tomb-raider/">Español</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/it/games/tomb-raider/">Italiano</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/pt/games/tomb-raider/">Português</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/pl/games/tomb-raider/">Polski</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/ru/games/tomb-raider/">Русский</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/zh/games/tomb-raider/">中文</a> ·
+  <a href="https://benglut.github.io/Recomp-Playstation-Games-PSX/ja/games/tomb-raider/">日本語</a>
 </p>
 
 > [!IMPORTANT]
@@ -13,6 +55,7 @@
 
 ## Contents
 
+- [What it looks like](#what-it-looks-like)
 - [What works](#what-works)
 - [Play in four steps](#play-in-four-steps)
 - [Controls](#controls)
@@ -20,18 +63,27 @@
 - For developers: [build from source](#build-from-source), [framework](#framework), [repository layout](#repository-layout)
 - [Credits](#credits), [license](#license) and [legal](#legal)
 
+## What it looks like
+
+| | | |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/title.jpg" alt="The title screen and its ring menu"> | <img src="docs/screenshots/caves-start.jpg" alt="Lara at the start of the Caves"> | <img src="docs/screenshots/caves-run.jpg" alt="Lara runs through the snow towards a doorway"> |
+| <img src="docs/screenshots/caves-hall.jpg" alt="A long hall of the Caves, guns drawn"> | <img src="docs/screenshots/statistics.jpg" alt="The statistics shown at the end of the Caves"> | <img src="docs/screenshots/vilcabamba.jpg" alt="The start of the second level, City of Vilcabamba"> |
+
+<p align="center"><sub>Pictures from this port, played by a script. The three of the Caves in play: 4x the resolution of the console, HD textures on.</sub></p>
+
 ## What works
 
-| | |
-|---|---|
-| **Levels** | The first level, the Caves, starts and Lara moves, draws her guns and fires. No level was played to its end. The rest of the game is not tested |
-| **Sound** | Music from the disc's own tracks and sound effects |
-| **Memory card** | A game saved at a save crystal, then loaded after a restart |
-| **HD textures** | On by the launcher's switch: the textures of the disc, four times larger, made on your computer before the next start. In the Caves they replace 73 % of the textured draws; most of the rest are plain colours. The AI pass gives the grain of the snow soft marks that the original does not have |
-| **BIOS** | None to find: the free OpenBIOS is built in |
+| | | |
+|---|---|---|
+| <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> | **Levels** | The first level, the Caves, starts and is explored; its end screen, the save offered there and the next level, City of Vilcabamba, follow. The script did not walk the whole level: it was moved to the exit. The rest of the game is not tested |
+| <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> | **Sound** | Music from the disc's own tracks and sound effects |
+| <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **Memory card** | A game saved at a save crystal and at the end of a level, then loaded after a restart, also from the title menu |
+| <img src="docs/readme/i-hd.svg" width="24" height="24" alt=""> | **HD textures** | On by the launcher's switch: the textures of the levels, four times larger, made on your computer before the next start. In the Caves they replace 73 % of the textured draws; most of the rest are plain colours. The AI pass gives the grain of the snow soft marks that the original does not have. Cutscenes and loading screens keep their original pictures |
+| <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **BIOS** | None to find: the free OpenBIOS is built in |
 
-This is an **early version**. A script played it on macOS (Apple Silicon); no person has played it yet, and a real controller, Windows, Linux,
-the speed over a long play and the kits are not tested yet. [NOTES.md](NOTES.md) has every check with its figures. Tell us how far you get:
+This is an **early version**. A script played it on macOS (Apple Silicon); no person has played it yet, a real controller, Windows and
+Linux are not tested. [NOTES.md](NOTES.md) has every check with its figures. Tell us how far you get:
 [open an issue](https://github.com/BenGlut/TombRaiderRecomp/issues) with your system and the place in the game.
 
 ## Play in four steps
@@ -69,7 +121,7 @@ brew install cmake ninja python
 
 1. In the folder you unzipped, open **`Tomb_Raider`** (`Tomb_Raider.exe` on Windows).
 2. In the setup window, click **Browse Disc** and choose your `.cue` file. Leave the BIOS as it is.
-3. Click **Generate & rebuild…** and wait. The game is built on your computer.
+3. Click **Generate & rebuild…** and wait: about 2 to 4 minutes on an Apple Silicon Mac. The game is built on your computer.
 4. The launcher opens by itself. Click **Confirm BIOS and Disc**, then **▶ PLAY**.
 
 Your saves are the memory card files in the folder you unzipped: in **`saves`**, or in **`build-release/saves`** if you changed settings in the
@@ -182,3 +234,15 @@ saves and the textures.
 
 This is an unofficial fan project, not affiliated with or endorsed by the owners of Tomb Raider. Names and pictures belong to their owners.
 No game data is distributed here: use a disc you own, and keep the built game for yourself.
+
+<!-- retcomm-readme-raid -->
+---
+
+<p align="center">
+  <sub><b>R.A.I.D. — Retro AI Development</b> · a Discord for AI-assisted retro reverse-engineering, decomp &amp; recomp</sub>
+</p>
+
+<p align="center">
+  <a href="https://discord.gg/Ad9BwSzctP"><img src=".github/raid-discord.png" alt="Join the Retro AI Development (R.A.I.D.) Discord" width="200"></a>
+</p>
+<!-- /retcomm-readme-raid -->
