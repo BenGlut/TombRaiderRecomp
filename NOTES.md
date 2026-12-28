@@ -25,7 +25,7 @@
 
 ## Code
 
-- `aot/overlays.json`: MAIN.EXE and TOMBRAID.EXE compiled ahead (method `psx_exe`, PSX.EXE excluded as a copy).
+- `aot/overlays.json`: MAIN.EXE and TOMBRAID.EXE compiled ahead (method `fixed_address_extents`, code only; the three programs in `generic_exclude_files`; `psx_exe` fails the audit on the strings between functions).
 - `[runtime] overlay_region_floor = "0x10000"` in `game.toml`, since TOMBRAID.EXE loads below the loader's end (0x80015800).
 - Frame step, pads, video standard at run time: not studied.
 
@@ -39,12 +39,25 @@
 
 - TOMBRAID.EXE's music code (state at `gp+10372`, around 0x800593B4-0x80059640): SeekP to the track, then GetlocP until it answers that track with index 0
   ten times, and only then Play. psxrecomp answered track 1, index 1 whenever the drive was stopped: the game waited for ever (`tools/run/diag.py`).
-- Fix: commit 1d396b68 on branch `fix/getlocp-track-index` of the `psxrecomp` submodule, with `test_cdrom_getlocp_track` (fails without it). Local only; the pin
-  in `framework_pins.txt` does not have it yet, so a kit would still hang.
-- Proven the same day (SKYNET, `tools/run/level1.py`, debug run): film, loading screen, then Caves with Lara; CD state 0x82 (playing) over at least samples 31-49;
+- Fixed in the engine: `psxrecomp` kit-common-next 042dc5e (pinned), test `test_cdrom_getlocp_track`.
+- Proven the same day (SKYNET, a blind CROSS route, debug run): film, loading screen, then Caves with Lara; CD state 0x82 (playing) over at least samples 31-49;
   audio taps `cd_in` 3,633,053 audible frames of 7,113,620, `spu_out` 2,787,047 of 11,677,220, `host` 2,607,954; 0 underruns; 0 unknown dispatches.
 - Seen for later: 5.6 M instructions interpreted, 5.0 M of them at 0x800102FC (TOMBRAID.EXE below 0x80015800, where the runtime still compares with the loader's
   bytes: `text_native_blocked` 1,026,802). To be cured before any speed figure.
+
+## Save and load (2026-12-28, SKYNET, engine 042dc5e, `tools/run/caves.sh`, hidden window, debug run)
+
+- New Game, Caves; Lara is then moved by a memory write before the save crystal (room 20; a shortcut of the test, not the player's walk) and saves through the
+  game's own dialog: the card holds `BASLUS-00152TOMBRAID`. After a new start, the in-level passport's Load Game brings her back to that spot.
+- Sound, 30 s of play each (audible 44.1 kHz frames, of about 1.33 M): at the start `spu_out` 392,214, `cd_in` 661,689, `host` 378,089; after the save 150,024,
+  261,540, 144,695; 0 underruns. CD state 0x82.
+- After the load, Lara standing still: silence, the CD is not playing (0x02, `cd_in` 0 frames). Drawing and firing the pistols is heard (`spu_out` 119,755).
+  Read as the game's own design (inference, not compared with a console): the Caves music at the start is track 5 (120 s), and only floor triggers start tracks
+  (code around 0x80021A20); none lies at the crystal.
+- 0 unknown dispatches; 35 and 29 instructions interpreted. These runs reused what earlier runs had compiled on that machine: a first run on a clean one is not
+  measured, so the interpreted zone below the loader's end is not closed.
+- Loading from the title menu, and the walk to the crystal by hand, are not tested.
+- One frame shows a black rectangle at the lower left with the pistols drawn (`caves-load/018-guns.png`): a missing polygon or a fault, not compared.
 
 ## Commands
 
@@ -55,4 +68,5 @@ Start one only if the one before ended with 0.
 tools/heavy_lock.sh tombraider1-gen tools/run/generate.sh
 tools/heavy_lock.sh tombraider1-build tools/run/build.sh
 tools/heavy_lock.sh tombraider1-first tools/run/run.sh build-release tools/run/first_run.py
+tools/heavy_lock.sh tombraider1-route tools/run/caves.sh
 ```
