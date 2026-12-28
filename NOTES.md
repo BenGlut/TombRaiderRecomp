@@ -40,7 +40,11 @@
 - TOMBRAID.EXE's music code (state at `gp+10372`, around 0x800593B4-0x80059640): SeekP to the track, then GetlocP until it answers that track with index 0
   ten times, and only then Play. psxrecomp answered track 1, index 1 whenever the drive was stopped: the game waited for ever (`tools/run/diag.py`).
 - Fix: commit 1d396b68 on branch `fix/getlocp-track-index` of the `psxrecomp` submodule, with `test_cdrom_getlocp_track` (fails without it). Local only; the pin
-  in `framework_pins.txt` does not have it yet, so a kit would still hang. Not yet proven in the game.
+  in `framework_pins.txt` does not have it yet, so a kit would still hang.
+- Proven the same day (SKYNET, `tools/run/level1.py`, debug run): film, loading screen, then Caves with Lara; CD state 0x82 (playing) over at least samples 31-49;
+  audio taps `cd_in` 3,633,053 audible frames of 7,113,620, `spu_out` 2,787,047 of 11,677,220, `host` 2,607,954; 0 underruns; 0 unknown dispatches.
+- Seen for later: 5.6 M instructions interpreted, 5.0 M of them at 0x800102FC (TOMBRAID.EXE below 0x80015800, where the runtime still compares with the loader's
+  bytes: `text_native_blocked` 1,026,802). To be cured before any speed figure.
 
 ## Commands
 
