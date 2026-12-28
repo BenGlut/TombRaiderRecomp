@@ -24,7 +24,7 @@ linux = "Tomb_Raider"
 [tools]
 macos = ["xcode-select --install", "brew install cmake ninja python"]
 windows = []
-linux = ["cmake", "ninja", "python3 (3.11 or newer)", "gcc/g++ or clang"]
+linux = ["cmake", "ninja", "python3 (3.11 or newer)", "gcc/g++ or clang", "development files of zlib, OpenGL, X11, Wayland and the sound system (the Ubuntu 24.04 command is in the README)"]
 
 [build]
 time = "2 to 4 minutes"
@@ -101,6 +101,10 @@ action = "Inventory and save passport"
 [[status]]
 area = "First level (Caves)"
 state = "Explored; its end and the next level reached by moving to the exit"
+
+[[status]]
+area = "30 minutes in the Caves, from the kit"
+state = "60.00 pictures a second, no gap in the sound, by a script, on an Apple M4"
 
 [[status]]
 area = "Sound and CD music"

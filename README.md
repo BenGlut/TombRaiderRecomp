@@ -77,6 +77,7 @@
 | | | |
 |---|---|---|
 | <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> | **Levels** | The first level, the Caves, starts and is explored; its end screen, the save offered there and the next level, City of Vilcabamba, follow. The script did not walk the whole level: it was moved to the exit. The rest of the game is not tested |
+| <img src="docs/readme/i-played.svg" width="24" height="24" alt=""> | **Speed** | 30 minutes in the Caves from the kit, by a script, alone on a Mac mini M4: 60.00 pictures a second sent to the screen, 59.99 in the slowest minute, no gap in the sound (silent test device). The game itself draws up to 30 new pictures a second, as on the console |
 | <img src="docs/readme/i-start.svg" width="24" height="24" alt=""> | **Sound** | Music from the disc's own tracks and sound effects |
 | <img src="docs/readme/i-adds.svg" width="24" height="24" alt=""> | **Memory card** | A game saved at a save crystal and at the end of a level, then loaded after a restart, also from the title menu |
 | <img src="docs/readme/i-hd.svg" width="24" height="24" alt=""> | **HD textures** | On by the launcher's switch: the textures of the levels, four times larger, made on your computer before the next start. In the Caves they replace 73 % of the textured draws; most of the rest are plain colours. The AI pass gives the grain of the snow soft marks that the original does not have. Cutscenes and loading screens keep their original pictures |
@@ -95,7 +96,7 @@ own, for example `Documents/TombRaider`: `…-macos-arm64.zip` (Apple Silicon), 
 
 ### 2. Have your disc image ready
 
-You need the **American disc, SLUS-00152** (the last pressing, "Rev 6"), as a `.cue` file with **all 57 `.bin` files** beside it. Tracks 2 to 57
+You need the **American disc, SLUS-00152** (the last pressing; its usual name is `Tomb Raider (USA) (Rev 6)`), as a `.cue` file with **all 57 `.bin` files** beside it. Tracks 2 to 57
 are the music: if one is missing, the disc is refused. To make an image from your own disc, use
 [redumper](https://github.com/superg/redumper) with a CD drive.
 
@@ -107,7 +108,7 @@ The game is compiled on your computer, so it needs a C compiler and a few tools.
 |---|---|
 | **macOS** | Open **Terminal** and run the two lines below. The first one opens an Apple installer: click *Install*. The second needs [Homebrew](https://brew.sh). |
 | **Windows** | Nothing: the kit fetches its own tools. |
-| **Linux** | Install `cmake`, `ninja`, `python3` (3.11 or newer) and `gcc`/`g++` (or `clang`) from your package manager. |
+| **Linux** | A compiler, CMake, Ninja, Python 3.11 or newer and some libraries: the Ubuntu 24.04 command below installs them. On another system, install the same packages under the names they have there. |
 
 ```bash
 xcode-select --install
@@ -115,6 +116,15 @@ xcode-select --install
 
 ```bash
 brew install cmake ninja python
+```
+
+**Ubuntu 24.04:**
+
+```bash
+sudo apt install build-essential cmake ninja-build pkg-config python3 zlib1g-dev \
+  libgl1-mesa-dev libopengl0 libx11-dev libxext-dev libxrandr-dev libxcursor-dev \
+  libxfixes-dev libxi-dev libxss-dev libxtst-dev libxkbcommon-dev libwayland-dev \
+  wayland-protocols libdecor-0-dev libasound2-dev libpulse-dev libudev-dev
 ```
 
 ### 4. Start the game and let it build itself

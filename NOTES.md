@@ -100,4 +100,5 @@ and firing 82.2 %. Unknown code 0, sound underruns 0.
 - End of the Caves (tools/run/end.py): Lara is moved to the finish square by a memory write; the statistics, the save screen, the loading and City of
   Vilcabamba follow.
 - Film (tools/run/film.sh): 30 s from New Game, 4x, HD textures, 900 pictures, sound of the same play, unknown code 0.
-
+- The long test (`tools/run/kit.sh`, kit of bce1983, alone on a Mac mini M4): set up by the launcher's buttons, saved, loaded after a restart, then 30.0 minutes in the Caves: 108,000 VBlanks, 60.00 a
+  second, slowest minute 59.99, 0 sound gaps (`host` read 5,730,796 audible samples of the whole run), 0 unknown code, 29 instructions interpreted. Lara moved in one part of the level all that time.
