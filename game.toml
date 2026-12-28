@@ -38,6 +38,8 @@ strict = true
 window_title = "Tomb Raider Recompiled"
 memcard_dir = "saves"
 overlay_cache = true
+# TOMBRAID.EXE loads at 0x80010000, over the boot loader (aot/overlays.json).
+overlay_region_floor = "0x10000"
 
 [video]
 renderer = "opengl"
