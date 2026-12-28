@@ -35,6 +35,13 @@
 - 185 s, 60.2 VBlanks a second (debug run, not a speed measure); 0 unknown dispatches; interpreter 3.9 M instructions in 8,024 blocks, against 4.9 M static hits.
 - Not seen yet: a level, sound, music, saves. `present_shot` wrote no file for 16 of 39 pictures, so a route uses `screenshot_file`.
 
+## Black screen after Start Game: psxrecomp's GetlocP (2026-12-28)
+
+- TOMBRAID.EXE's music code (state at `gp+10372`, around 0x800593B4-0x80059640): SeekP to the track, then GetlocP until it answers that track with index 0
+  ten times, and only then Play. psxrecomp answered track 1, index 1 whenever the drive was stopped: the game waited for ever (`tools/run/diag.py`).
+- Fix: commit 1d396b68 on branch `fix/getlocp-track-index` of the `psxrecomp` submodule, with `test_cdrom_getlocp_track` (fails without it). Local only; the pin
+  in `framework_pins.txt` does not have it yet, so a kit would still hang. Not yet proven in the game.
+
 ## Commands
 
 Heavy jobs go to the Mac minis through `shared/pool.py <kind> <folder> tr1-... '<command>'` (rules C66, C69, C71), not run on this Mac. Debug port 4476. The disc is read from `ISO/`, which git ignores.
