@@ -2,24 +2,71 @@
   "schema": "psxrecomp AOT methods v1",
   "game_id": "SLUS-00152",
   "_comment": [
-    "The boot program SLUS_001.52 is a small loader. MAIN.EXE (0x80018000: FMV\\ and title files, loads TOMBRAID.EXE)",
-    "and TOMBRAID.EXE (0x80010000, over the loader: the game) are whole programs of the disc, placed by their own PS-X headers.",
-    "Three records, not two: the extractor cuts TOMBRAID.EXE at 0x80015000, the end of the boot loader (0x5000 below it, 0x75000 above)."
+    "The boot program SLUS_001.52 is a small loader. MAIN.EXE (0x80018000: FMV and title files, loads TOMBRAID.EXE)",
+    "and TOMBRAID.EXE (0x80010000, over the loader: the game) are whole programs of the disc.",
+    "Only their code is named: strings and tables between the functions, taken as code, fail the generated-C audit and cost the whole image",
+    "(MAIN.EXE 0x80036E2C on, TOMBRAID.EXE 0x80012388-0x80012474 and 0x80013A90-0x80015000)."
   ],
   "disc_hashes": {
     "sha256": "737e3182fb128c9f9f23935967e96263f9e1fd2db0541faff4a9297779580593"
   },
   "images": [
     {
-      "method": "psx_exe",
-      "files": ["MAIN.EXE", "TOMBRAID.EXE"]
+      "method": "fixed_address_extents",
+      "allow_missing": true,
+      "extents": [
+        {
+          "file": "MAIN.EXE",
+          "file_offset": "0x800",
+          "base": "0x0",
+          "address": "0x0",
+          "size": "0x1ee2c",
+          "sha256": "1e9679933eaef84d8a130a434dc800bf55396d6d2bee4161e4e095765cc70ef5",
+          "load_addr": "0x80018000",
+          "entries": [
+            "0x8001FE04"
+          ]
+        },
+        {
+          "file": "TOMBRAID.EXE",
+          "file_offset": "0x800",
+          "base": "0x0",
+          "address": "0x0",
+          "size": "0x2388",
+          "sha256": "bb7a45ca2aff6ae3082c3f7613d88e26b4f25cab753bf719a8010f8fd0bdc556",
+          "load_addr": "0x80010000"
+        },
+        {
+          "file": "TOMBRAID.EXE",
+          "file_offset": "0x2c74",
+          "base": "0x0",
+          "address": "0x0",
+          "size": "0x161c",
+          "sha256": "0e2df7ceb5609e85a5a3f41258d0ba199f359c5cb10eec3f88d81f09d28c464e",
+          "load_addr": "0x80012474"
+        },
+        {
+          "file": "TOMBRAID.EXE",
+          "file_offset": "0x5800",
+          "base": "0x0",
+          "address": "0x0",
+          "size": "0x75000",
+          "sha256": "95632e0211b0e4dc62fee26053256660d1df0563a3d683136d7a9ddec70ac441",
+          "load_addr": "0x80015000",
+          "entries": [
+            "0x800603DC"
+          ]
+        }
+      ]
     }
   ],
-  "expected_records": 3,
+  "expected_records": 4,
   "static_output": "generated/overlays_static.c",
   "generic_exclude_files": [
     {
-      "files": ["PSX.EXE"],
+      "files": [
+        "PSX.EXE"
+      ],
       "reason": "byte-identical copy of the boot program SLUS_001.52, which is translated as the main program"
     }
   ]
