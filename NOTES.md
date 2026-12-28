@@ -8,16 +8,30 @@
 - Track 1: 343,417,872 bytes, MD5 786a284ef28e71336debce138e5376ae, SHA-1 204a8f248ef4b8a8ab0571b49427269938fd6a5f, CRC-32 93f4f732.
 - Serial SLUS-00152, volume TOMBRAIDER. Program SLUS_001.52: load 0x80010000, entry 0x80013D6C, size 0x5800.
 
+## Disc: first look (2026-12-28, `tools/study/ls_disc.py` and `scan_code.py`, nothing run yet)
+
+| program | loads at | size | what |
+|---|---|---|---|
+| SLUS_001.52 (= PSX.EXE, same bytes) | 0x80010000, entry 0x80013D6C | 0x5800 | the boot loader; no file name in it |
+| MAIN.EXE | 0x80018000, entry 0x8001FE04, BSS 0x8004EF68 + 0x6800 | 0x37000 | names MENU.FF, CONTENTS.DAT, MOVIES/INTRO.STR and `cdrom:\TOMBRAID.EXE;1` |
+| TOMBRAID.EXE | 0x80010000, entry 0x800603DC | 0x7A000 | the game: DELDATA pictures, FMV list, memory card texts |
+
+- **Code files:** those four only (42 data files read, no code found in them; compressed code would not be seen). No overlay file: TOMBRAID.EXE replaces the loader.
+- **Levels:** `PSXDATA/*.PSX` (21 files, 29 MB: GYM, TITLE, CUT1-4, LEVEL1 to LEVEL10C), data. `DEMODATA/*.DEM`: two recorded demos (levels 2 and 3A).
+- **Films:** `FMV/*.FMV` (10, 225 MB of XA sectors), `MOVIES/*.STR` (4).
+- **Music:** CD audio tracks 2 to 57, 30 min in all; 33 shorter than 15 s (jingles), 10 longer than a minute. Track 2 is 197 s. How the game picks them: not read.
+- **Saves:** memory card file `bu00:BASLUS-00152TOMBRAID`. From knowledge of the game, not checked here: the PlayStation version saves only at save crystals, so
+  mission 1's save needs a route to the first crystal of the first level (or to the end of a level).
+
 ## Code
 
-To be studied: other code files (`tools/study/scan_code.py`), overlays and their load addresses, frame step, pads.
-
-- Overlays known ahead go in `aot/overlays.json` (psxrecomp docs/AOT_SHARDING.md); the build takes it when it is there.
-- When one loads below 0x80015800, the end of the program, `[runtime] overlay_region_floor` in `game.toml` has to be lowered to its address.
+- `aot/overlays.json`: MAIN.EXE and TOMBRAID.EXE compiled ahead (method `psx_exe`, PSX.EXE excluded as a copy).
+- `[runtime] overlay_region_floor = "0x10000"` in `game.toml`, since TOMBRAID.EXE loads below the loader's end (0x80015800).
+- Frame step, pads, video standard at run time: not studied.
 
 ## Commands
 
-Heavy jobs go one at a time through `tools/heavy_lock.sh`. Debug port 4476. The disc is read from `ISO/`, which git ignores.
+Heavy jobs go to the Mac minis through `shared/pool.py <kind> <folder> tr1-... '<command>'` (rules C66, C69, C71), not run on this Mac. Debug port 4476. The disc is read from `ISO/`, which git ignores.
 Start one only if the one before ended with 0.
 
 ```bash
