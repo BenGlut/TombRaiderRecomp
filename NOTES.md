@@ -29,6 +29,12 @@
 - `[runtime] overlay_region_floor = "0x10000"` in `game.toml`, since TOMBRAID.EXE loads below the loader's end (0x80015800).
 - Frame step, pads, video standard at run time: not studied.
 
+## First run (2026-12-28, SKYNET, `tools/run/first_run.py`, hidden window, OpenBIOS)
+
+- Generate, build and start work with MAIN.EXE and TOMBRAID.EXE compiled ahead (4 code extents). Seen: Eidos logo, the title with Lara, the main menu ring and its passport on "Start Game".
+- 185 s, 60.2 VBlanks a second (debug run, not a speed measure); 0 unknown dispatches; interpreter 3.9 M instructions in 8,024 blocks, against 4.9 M static hits.
+- Not seen yet: a level, sound, music, saves. `present_shot` wrote no file for 16 of 39 pictures, so a route uses `screenshot_file`.
+
 ## Commands
 
 Heavy jobs go to the Mac minis through `shared/pool.py <kind> <folder> tr1-... '<command>'` (rules C66, C69, C71), not run on this Mac. Debug port 4476. The disc is read from `ISO/`, which git ignores.
