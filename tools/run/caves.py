@@ -13,7 +13,8 @@ START, SPOT = (75264, 3072, 3584), (8704, 3840, 67851)  # where the level puts h
 def pos(): return struct.unpack('<iii', ram(LARA, 12))
 def there(): p = pos(); return p[:2] == SPOT[:2] and abs(p[2] - SPOT[2]) < 64    # she settles a few units off each time
 def saved():
-    return any(b'BASLUS-00152TOMBRAID' in open(f, 'rb').read() for f in glob.glob(f'{W}/saves-test/card*.mcd'))
+    cards = os.environ['CARD'].split(':') if os.environ.get('CARD') else glob.glob(f'{W}/saves-test/card*.mcd')   # CARD: a kit's own cards
+    return any(os.path.isfile(f) and b'BASLUS-00152TOMBRAID' in open(f, 'rb').read() for f in cards)
 def sound(label, n=1800):
     """30 s of play: what the CD drive says, and how much each tap heard."""
     a = call('audio_stats'); frames(n); b = call('audio_stats'); cd = call('cdrom_state')
