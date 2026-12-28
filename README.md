@@ -68,9 +68,9 @@
 | | | |
 |:---:|:---:|:---:|
 | <img src="docs/screenshots/title.jpg" alt="The title screen and its ring menu"> | <img src="docs/screenshots/caves-start.jpg" alt="Lara at the start of the Caves"> | <img src="docs/screenshots/caves-run.jpg" alt="Lara runs through the snow towards a doorway"> |
-| <img src="docs/screenshots/caves-hall.jpg" alt="A long hall of the Caves, guns drawn"> | <img src="docs/screenshots/statistics.jpg" alt="The statistics shown at the end of the Caves"> | <img src="docs/screenshots/vilcabamba.jpg" alt="The start of the second level, City of Vilcabamba"> |
+| <img src="docs/screenshots/caves-hall.jpg" alt="A long hall of the Caves, guns drawn"> | <img src="docs/screenshots/statistics.jpg" alt="The statistics shown at the end of the Caves"> | <img src="docs/screenshots/caves-icicles.jpg" alt="Lara under icicles, before a stone arch"> |
 
-<p align="center"><sub>Pictures from this port, played by a script. The three of the Caves in play: 4x the resolution of the console, HD textures on.</sub></p>
+<p align="center"><sub>Pictures from this port, played by a script. The four of the Caves in play: 4x the resolution of the console, HD textures on.</sub></p>
 
 ## What works
 
