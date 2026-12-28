@@ -1,0 +1,54 @@
+# Made by psxrecomp's probe_disc.py from the owner's disc (shared/new_port.py). What the study finds is added by hand, with its reason.
+
+[game]
+name = "Tomb Raider"
+id = "SLUS-00152"
+players = 1
+exe = "disc/SLUS_001.52"
+disc = "disc/game.cue"  # placeholder; the launcher stores the player's own disc in user settings
+load_address = "0x80010000"
+entry_pc = "0x80013D6C"
+text_size = "0x00005800"
+stack_base = "0x801FFFF0"
+
+# Digests are for data Track 01 (first BINARY FILE / TRACK 01).
+[prepare_disc]
+out_dir = "disc"
+bin_name = "Tomb Raider (USA) (Rev 6) (Track 01).bin"
+cue_name = "Tomb Raider (USA) (Rev 6).cue"
+boot_exe = "SLUS_001.52"
+known_boot_sha256 = ["9952738fa47b7b4e662b40faa8e91653dd3465bc5997cb16288a497453d8024c"]
+known_sizes = [343417872]
+known_md5 = [
+  "786a284ef28e71336debce138e5376ae",
+]
+known_sha1 = [
+  "204a8f248ef4b8a8ab0571b49427269938fd6a5f",
+]
+known_crc32 = [
+  "93f4f732",
+]
+
+[recompiler]
+seeds = "seeds/ghidra_funcs.txt"
+out_dir = "generated"
+strict = true
+
+[runtime]
+window_title = "Tomb Raider Recompiled"
+memcard_dir = "saves"
+overlay_cache = true
+
+[video]
+renderer = "opengl"
+aspect_ratio = "4:3"
+
+[controller]
+default_mode = "digital"
+
+# Online mount gate: digests + track count + optional TOC fingerprint
+# (see docs/NETPLAY.md).
+[netplay]
+require_cue = true
+required_tracks = 57
+required_disc_fp = "4598d16a5c0dc4d6ca824803747f48075ecf03bfc94391b7ed7b54408bee1459"

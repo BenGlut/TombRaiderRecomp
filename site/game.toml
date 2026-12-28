@@ -1,0 +1,44 @@
+schema = 1
+id = "tomb-raider"
+name = "Tomb Raider Recompiled"
+original = "Tomb Raider"
+year = 1996
+serial = "SLUS-00152"
+region = "USA (NTSC)"
+languages = ["en"]
+summary = "Tomb Raider, from your own disc."
+saves = "saves` / `build-release/saves"
+after_build = ["Confirm BIOS and Disc", "PLAY"]
+
+[image]
+cue = 1
+bin = 57
+chd = false
+note = ""
+
+[exe]
+macos = "Tomb_Raider"
+windows = "Tomb_Raider.exe"
+linux = "Tomb_Raider"
+
+[tools]
+macos = ["xcode-select --install", "brew install cmake ninja python"]
+windows = []
+linux = ["cmake", "ninja", "python3 (3.11 or newer)", "gcc/g++ or clang"]
+
+[build]
+time = ""
+memory = ""
+measured_on = ""
+
+[systems]
+macos = "not tested"
+windows = "not tested"
+linux = "not tested"
+
+[[status]]
+area = "The whole game"
+state = "Not tested yet"
+
+[[known_issues]]
+text = "Not built or played yet."

@@ -1,0 +1,8 @@
+# Tomb Raider: symbol map (psxrecomp/docs/SYMBOLS.md).
+
+[[func]]
+pc = 0x80013D6C
+name = "BootEntry"
+emit = false
+status = "guessed"
+note = "SYSTEM.CNF / EXE entry PC (probe seed)"
