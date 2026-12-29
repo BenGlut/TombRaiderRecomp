@@ -4,7 +4,7 @@
 console's dithering), one picture for two VBlanks, 16:9 (the middle of the 4:3 picture, nothing stretched), the first 2 s after the load left out.
 Then stills/ in HD: the title, the Caves, the loading screen and the start of level 2, and under water there (memory writes, a shortcut of the test).
 Run on a program with the debug tools: IR=4x PSX_X_DEBUG_PAUSE=1 tools/run/run.sh <build> tools/run/take.py <folder>."""
-import collections, math, os, shutil, struct, sys, zlib
+import collections, glob, math, os, shutil, struct, subprocess, sys, zlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from steps import *
 from rooms import Level
@@ -20,23 +20,33 @@ def poke(address, data):
     for i, v in enumerate(data): call('write_ram', addr=hex(address + i), val=hex(v))
 def drawn(): return call('hd_textures').get('applied_draws', 0)
 
-def picture_169(path):
-    """the game's picture at the internal resolution, cut to 16:9; False on a screen the engine cannot read (a film)"""
+def size(path):
+    with open(path, 'rb') as f: return struct.unpack('>II', f.read(24)[16:24])
+def picture(path):
+    """the game's picture at the internal resolution, whole (framed() cuts it at the end); False on a screen the engine cannot read (a film)"""
     if not call('screenshot_hires', path=path).get('ok'): return False
-    d = open(path, 'rb').read(); i, idat = 8, []
+    d = open(path, 'rb').read(); i, chunks = 8, []                      # the engine writes its PNGs uncompressed: the same picture, deflated
     while i < len(d):
-        n, k = struct.unpack('>I4s', d[i:i + 8]); c = d[i + 8:i + 8 + n]; i += 12 + n
-        if k == b'IHDR': w, h = struct.unpack('>II', c[:8]); head = c[8:]
-        elif k == b'IDAT': idat.append(c)
-    raw = zlib.decompress(b''.join(idat)); line = len(raw) // h
-    if w * 3 != h * 4: fail(f'the picture is {w}x{h}, not 4:3')
-    if any(raw[y * line] for y in range(h)): fail('filtered PNG: its rows cannot be cut')
-    high = w * 9 // 16; top = (h - high) // 2
-    def chunk(k, c): return struct.pack('>I', len(c)) + k + c + struct.pack('>I', zlib.crc32(k + c))
-    open(path, 'wb').write(d[:8] + chunk(b'IHDR', struct.pack('>II', w, high) + head) + chunk(b'IDAT', zlib.compress(raw[top * line:(top + high) * line], 1)) + chunk(b'IEND', b''))
+        n, k = struct.unpack('>I4s', d[i:i + 8]); chunks.append((k, d[i + 8:i + 8 + n])); i += 12 + n
+    z = zlib.compress(zlib.decompress(b''.join(c for k, c in chunks if k == b'IDAT')), 1)
+    with open(path, 'wb') as f:
+        f.write(d[:8])
+        for k, c in [x for x in chunks if x[0] not in (b'IDAT', b'IEND')] + [(b'IDAT', z), (b'IEND', b'')]:
+            f.write(struct.pack('>I', len(c)) + k + c + struct.pack('>I', zlib.crc32(k + c)))
     return True
+def framed():
+    """every picture to 1280x720: the game shows its picture (364x240 here) as 4:3, so the middle three quarters of the rows are 16:9 of what a
+    screen shows, and the width is then brought to that shape. The same for both passes."""
+    by = collections.defaultdict(list)
+    for p in sorted(glob.glob(f'{T}/*/*.png')): by[size(p)].append(p)
+    for (w, h), files in by.items():
+        for i in range(0, len(files), 100):
+            for op in (['-c', str(h * 3 // 4), str(w)], ['-z', '720', '1280']):
+                subprocess.run(['sips', *op, *files[i:i + 100]], check=True, capture_output=True)
+        say('framed', len(files), 'pictures from', f'{w}x{h}', 'to', '%dx%d' % size(files[0]))
+        if size(files[0]) != (1280, 720): fail('the framing did not give 1280x720')
 def still(name):
-    ok = picture_169(f'{T}/stills/{name}.png'); say('still', name, 'taken' if ok else 'not readable', 'level', current()); return ok
+    ok = picture(f'{T}/stills/{name}.png'); say('still', name, 'taken' if ok else 'not readable', 'level', current()); return ok
 
 def step(n):
     while n > 0:
@@ -108,7 +118,7 @@ while len(done) < PICTURES:
     for _ in range(n // 2):
         if len(done) == PICTURES: break
         put(1, keys); step(2)
-        if not picture_169(f'{T}/hd/f{len(done):04d}.png'): fail('no picture')
+        if not picture(f'{T}/hd/f{len(done):04d}.png'): fail('no picture')
         done.append((keys, pos(), life()))
         if done[-1][2] <= 0: fail('Lara died during the take')
 hd_draws = drawn() - before
@@ -116,7 +126,7 @@ say('take, hd:', len(done), 'pictures, HD draws', hd_draws, 'end', pos(), 'life'
 start_pass(0, 1); before = drawn(); apart = 0
 for k, (keys, p, _) in enumerate(done):
     put(1, keys); step(2)
-    if not picture_169(f'{T}/original/f{k:04d}.png'): fail('no picture')
+    if not picture(f'{T}/original/f{k:04d}.png'): fail('no picture')
     apart += pos() != p
 off_draws = drawn() - before
 say('take, original:', len(done), 'pictures, HD draws', off_draws, 'end', pos(), '- places that differ from the HD pass:', apart)
@@ -148,10 +158,11 @@ for n, (deep, r, k) in enumerate([wet[0], wet[len(wet) // 3], wet[len(wet) // 2]
     say('under water at', pos(), 'life', life())
 m = call('dispatch_stats').get('miss_total')
 open(f'{T}/take.txt', 'w').write(f'''Tomb Raider (USA, SLUS-00152), version of this project's kit, built from it on macOS with the debug tools; take of rule C24
-pictures: hd/ and original/ f0000.png to f{PICTURES - 1:04d}.png, 29.97 a second (one for two VBlanks), internal resolution 4x, the middle 16:9 of the 4:3 picture
+pictures: hd/ and original/ f0000.png to f{PICTURES - 1:04d}.png, 29.97 a second (one for two VBlanks), internal resolution 4x (1456x960 shown as 4:3): its middle 16:9, 1280x720
 hd: HD textures on ({hd_draws} draws replaced), dithering off; original: pack off, the console's dithering; same save state, same inputs (inputs.txt), same places
 sound: sound.wav, 44100 Hz stereo, {samples} samples from the start of the Caves; audible by tap: {({k: a1[k] - a0[k] for k in a1})}
 how it was played: by a script, not a person; level 2 and the water reached by memory writes (stills only); unknown dispatches {m}
 ''')
+framed()
 if m != 0: fail('code was called that nobody translated')
 print('TAKE OK')
