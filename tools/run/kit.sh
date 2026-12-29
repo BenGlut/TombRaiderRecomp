@@ -25,7 +25,8 @@ open_kit() {                       # open_kit <name> <seconds to wait for the ga
   echo "FAILED: $name: the game did not start"; grep -v audiodiag "$L/$name.log" | tail -25 | cut -c1-200; exit 1
 }
 # The first start with a mod switched on prepares it in a window that takes the clicks: PLAY is clicked again and again until the game runs.
-play() { local s="wait:120;shot:$L/$1-1.png;click:969,820;wait:600;shot:$L/$1-2.png" i; for i in $(seq 26); do s="$s;wait:600;click:969,820"; done; echo "$s;wait:100000000"; }
+# The pack of 34314 pictures takes about 9 minutes on a busy mini: the clicks go on for 13 minutes or more.
+play() { local s="wait:120;shot:$L/$1-1.png;click:969,820;wait:600;shot:$L/$1-2.png" i; for i in $(seq 26); do s="$s;wait:1800;click:969,820"; done; echo "$s;wait:100000000"; }
 setup="wait:120;shot:$L/open-1.png;click:374,783;wait:600;shot:$L/open-2.png;click:483,759;wait:600;shot:$L/open-3.png;click:969,820;wait:600;shot:$L/open-4.png;wait:100000000"
 route() { "$PY" tools/run/caves.py "$1" > "$L/route-$1.txt" 2>&1; local rc=$?; mkdir -p "$L/$1"; cp -R logs/shots/. "$L/$1/"; rm -f logs/shots/*
   grep -E "ROUTE|FAILED|saved|loaded|over |unknown|interpreter|sound:|guns" "$L/route-$1.txt" | cut -c1-220; [ $rc = 0 ] || exit $rc; }
