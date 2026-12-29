@@ -137,6 +137,11 @@ sudo apt install build-essential cmake ninja-build pkg-config python3 zlib1g-dev
 Your saves are the memory card files in the folder you unzipped: in **`saves`**, or in **`build-release/saves`** if you changed settings in the
 setup window. Keep a copy of them before you change version.
 
+**To update:** close the game, unzip the new kit over the same folder and replace the files, then open **`Tomb_Raider`**: the window names the
+version it found. Click **Generate & rebuild** again; it compiles the whole game again (some minutes). Your memory cards, save states and settings
+stay, and the HD pack is made again at the next start if the new version changed it. If you moved or renamed the folder after installing it, unzip
+into a new one.
+
 > [!TIP]
 > **macOS says the app "cannot be opened" or "is damaged"?** The download is not signed by Apple. In Terminal, run this once on the folder you
 > unzipped (adjust the path), then open the game again:

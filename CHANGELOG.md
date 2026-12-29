@@ -10,6 +10,7 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 - HD on walls and lights that had stayed native: the first textures of each level's table were not read.
 - The console's dot pattern (dithering) is off: it showed as a checkerboard. It can be turned on again in the settings.
 - The HD pack is made again at the next start with the switch on.
+- A new kit unzipped over an older folder now asks for Generate & rebuild; the older game would have started without a word.
 
 ## 0.1.0 (2026-12-28)
 

@@ -4,6 +4,8 @@
 #   open again, PLAY (the launcher makes the pack), New Game, the save loaded, and the pack must replace draws. No file is copied by hand.
 # SOAK=20 in the environment: then 20 minutes of play at the console's speed (soak.py, rule C88).
 # LEVELS="2 3" in the environment: in place of the save and load, each of these levels is visited with HD on (levels.py), one opening each.
+# UPDATE=<older kit.zip>: that kit is installed and played first (setup, a save, its HD pack), then <kit.zip> is unzipped over the same folder: the
+#   setup window must name the old version (rule C53), Generate & rebuild must give the new one, the save loads and the HD pack replaces draws.
 # The disc is given with --disc at the first opening: the system's file window cannot be scripted. Pictures and logs in logs/kit.
 source "$(dirname "$0")/env.sh"; Z="$1"; K="$2"; L="$W/logs/kit"; CUE="$W/$(ls ISO/*.cue | head -1)"; rm -rf "$L"; mkdir -p "$L" logs/shots
 [ -e "$K" ] && { echo "$K exists"; exit 2; }
@@ -27,15 +29,18 @@ play() { local s="wait:120;shot:$L/$1-1.png;click:969,820;wait:600;shot:$L/$1-2.
 setup="wait:120;shot:$L/open-1.png;click:374,783;wait:600;shot:$L/open-2.png;click:483,759;wait:600;shot:$L/open-3.png;click:969,820;wait:600;shot:$L/open-4.png;wait:100000000"
 route() { "$PY" tools/run/caves.py "$1" > "$L/route-$1.txt" 2>&1; local rc=$?; mkdir -p "$L/$1"; cp -R logs/shots/. "$L/$1/"; rm -f logs/shots/*
   grep -E "ROUTE|FAILED|saved|loaded|over |unknown|interpreter|sound:|guns" "$L/route-$1.txt" | cut -c1-220; [ $rc = 0 ] || exit $rc; }
-T=$(date +%s); mkdir -p "$K" && unzip -q "$Z" -d "$K" || exit 1
+debug_port() {                     # the setup starts the game again without our arguments: the copy's game.toml names the scripts' port
 "$PY" - "$K/game.toml" <<'PY' || exit 1
-import re, sys        # the setup starts the game again without our arguments: the copy's game.toml names the scripts' port
+import re, sys
 p = sys.argv[1]; s = open(p).read()
 if not re.search(r'(?m)^debug_port\s*=', s):
     s, n = re.subn(r'(?m)^\[runtime\][ \t]*$', '[runtime]\ndebug_port = 4476', s, count=1)
     if not n: sys.exit('no [runtime] in ' + p)
     open(p, 'w').write(s)
 PY
+}
+T=$(date +%s); mkdir -p "$K" && unzip -q "${UPDATE:-$Z}" -d "$K" || exit 1
+debug_port
 export CARD="$K/saves/card1.mcd:$K/build-release/saves/card1.mcd"
 open_kit open 2400 "$setup" --disc "$CUE"
 echo "set up and started $(( $(date +%s) - T )) s after unzip"
@@ -59,6 +64,15 @@ if [ -n "$LEVELS" ]; then
   find "$K" -name status.txt -path '*dualpass*' -exec cat {} \;
   [ -z "$bad" ] || { echo "FAILED levels:$bad"; exit 1; }
   echo "LEVELS OK"; exit 0
+fi
+if [ -n "$UPDATE" ]; then
+  open_kit old-hd 1500 "$(play old-hd)"; stop; sleep 3
+  old=$(cat "$K/build-release/psx_game_version.txt"); unzip -oq "$Z" -d "$K" || exit 1; debug_port
+  echo "unzipped $(cat "$K/VERSION") over the built $old"
+  open_kit update 2400 "$(echo "$setup" | sed "s/open-/update-/g")"
+  grep -m1 "codegen_setup: " "$L/update.log" || { echo "FAILED: the setup did not ask for the update"; exit 1; }
+  new=$(cat "$K/build-release/psx_game_version.txt"); echo "the game running is $new"; [ "$new" = "$(cat "$K/VERSION")" ] || exit 1
+  stop; sleep 3
 fi
 open_kit again 1500 "$(play again)"                # no --disc: the choice must have been kept
 route load
