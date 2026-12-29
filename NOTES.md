@@ -136,7 +136,7 @@ the screens from the start. Run them with `LEVELS="7 dump" tools/run/kit.sh <kit
   187,538, level 7 215,664 of 277,804; 0 decode evictions, 0 unknown dispatches. Sound underruns over the whole script run: 0, 1, 1, 1.
 - What stays native: of 34,314 textures that the reader finds, all are in the pack. The level dumps' names absent from the pack are joins of packed
   faces (checked on the disc), except four pictures whose palette as drawn matches no level file byte for byte although its visible colours do (bubble:
-  palettes 86 or 332; water tints: 548 and 598): the game changes some entries at run time. Next version first: read those palettes from video memory.
+  palettes 86 or 332; water tints: 548 and 598): the game changes some entries at run time. For 0.3.0: add those four pictures (read their palettes from video memory).
 
 ## The 0.1.0 proofs (2026-12-28, scripts on a Mac mini M6)
 
