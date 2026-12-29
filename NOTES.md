@@ -123,6 +123,18 @@ Since 0.1.0 (work-0.2.0, 2026-12-29), read too:
 Every level: tools/run/levels.py <n> writes the level number (0x80087668) one short and puts Lara on the Caves' finish square; `levels.py dump` walks
 the screens from the start. Run them with `LEVELS="7 dump" tools/run/kit.sh <kit.zip> <folder>`.
 
+## The 0.2.0 proofs (2026-12-29, scripts on a Mac mini M4, kit of d46f47c)
+
+- Update over 0.1.0 (`UPDATE=<0.1.0 zip> tools/run/kit.sh`): "This folder holds version 0.1.0. Click Generate & rebuild to update to 0.2.0"; the game
+  running is 0.2.0 709 s after that opening (rebuild and new pack); the save loads; 2,398,583 of 3,047,872 draws in HD.
+- Fresh install, `SOAK=20`: set up and started 188 s after unzip; the HD opening 601 s (the pack is made); 20.0 minutes, 60.00 pictures a second,
+  slowest minute 59.99, 0 sound gaps, 0 unknown dispatches.
+- `LEVELS="9 3 4 7"`: level 9 115,230 of 173,684 draws in HD (20 % before the face reader was fixed), level 3 129,644 of 184,680, level 4 131,673 of
+  187,538, level 7 215,664 of 277,804; 0 decode evictions, 0 unknown dispatches. Sound underruns over the whole script run: 0, 1, 1, 1.
+- What stays native: of 34,314 textures that the reader finds, all are in the pack. The level dumps' names absent from the pack are joins of packed
+  faces (checked on the disc), except four pictures whose palette as drawn matches no level file byte for byte although its visible colours do (bubble:
+  palettes 86 or 332; water tints: 548 and 598): the game changes some entries at run time. Next version first: read those palettes from video memory.
+
 ## The 0.1.0 proofs (2026-12-28, scripts on a Mac mini M6)
 
 - Title, Load Game (tools/run/title.py): the passport's Load Game lists Caves and City of Vilcabamba and loads the save made at the end of the Caves

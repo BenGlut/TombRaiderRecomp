@@ -1,6 +1,6 @@
 # Code map: Tomb Raider
 
-Written by a script before each commit; do not edit. A better line here = a better first sentence in the file.
+Written by a script before each commit (format 2); do not edit. A better line here = a better first sentence in the file.
 
 Version 0.2.0. psxrecomp 78f78304f7; recomp-ui c40e9d59d1
 
@@ -111,6 +111,17 @@ Version 0.2.0. psxrecomp 78f78304f7; recomp-ui c40e9d59d1
 - [video] renderer="opengl"; aspect_ratio="4:3"; dithering="off"
 - [controller] default_mode="digital"
 - [netplay] require_cue=true; required_tracks=57; required_disc_fp="4598d16a5c0dc4d6ca824803747f48075ecf03bfc94
+
+## Names and addresses of the game
+By edition (the column DISC of the table above; 1 = `game.toml`). Empty = not known yet.
+
+| name | 1 | where |
+|---|---|---|
+| CURRENT | 0x80087668 | `tools/run/levels.py` |
+| LARA | 0x80176844 | `tools/run/caves.py` |
+| LARA | 0x80176844 | `tools/run/end.py` |
+| LARA | 0x80176844 | `tools/run/film.py` |
+| LARA | 0x80176844 | `tools/run/levels.py` |
 
 ## Addresses of the game, where they are used
 A line `{1: a, 2: b}[DISC]` gives the address in each edition of the table above. For another edition: `tools/study/two_programs.py`.

@@ -1,15 +1,23 @@
-First version of Tomb Raider (PlayStation, 1996, SLUS-00152) built natively from your own disc.
+Tomb Raider (PlayStation, 1996, SLUS-00152) built natively from your own disc. Version 0.2.0.
 
-- The music of the disc and the sound effects.
-- Saves on the memory card, loaded again after a restart.
-- HD textures of the levels made from your disc, on the launcher's switch. Cutscenes and loading screens keep their original pictures.
-- No BIOS to find: the free OpenBIOS is built in.
+**New since 0.1.0**
 
-Tried from this kit by a script, alone on a Mac mini M4: 30 minutes in the first level at 60.00 pictures a second sent to the screen, no gap in the sound.
+- HD textures under water, in the cut scenes, and on the title, loading, credits and end screens.
+- HD on walls and lights that had stayed native.
+- The console's dot pattern (dithering) is off: it showed as a checkerboard.
+- A new kit unzipped over an older folder now asks for **Generate & rebuild**. Your saves and mods stay.
 
-The HD textures replace 73 % of the textured shapes drawn at the start of the Caves; most of the rest are plain colours. About 700 MB, made in about 2 minutes on an Apple M6.
+The HD pack is made again at the next start with the switch on: 34,314 pictures, about 1.8 GB, about 10 minutes on a Mac mini M4.
+
+**Tried, from the macOS kit, by a script on a Mac mini M4**
+
+- 0.2.0 unzipped over an installed 0.1.0: the setup window asked to rebuild, the game started as 0.2.0, the save loaded.
+- A fresh install, a save, a load, then 20 minutes in the first level: 60.00 pictures a second sent to the screen, 59.99 in the slowest minute, no gap in the sound.
+- HD replaces 79 % of the textured draws in the Caves and 66 to 78 % in levels 3, 4, 7 and 9 (reached by a write in memory, not played). Most of the rest are faces in one flat colour.
+
+**Not tested or not there**
+
+No person has played it. The cut scenes were not watched by the script, levels other than 1, 3, 4, 7 and 9 were not drawn, and Windows, Linux and a
+real controller are not tested. Water bubbles and a few water tints keep their original pictures.
 
 **Disc:** Tomb Raider (USA) (Rev 6), SLUS-00152, with its `.cue` and all 57 `.bin` files.
-
-Early version: a script played the start of the first level, its end and the start of the next one on macOS (Apple Silicon). No person has played
-it yet; the rest of the game, Windows, Linux and a real controller are not tested.
