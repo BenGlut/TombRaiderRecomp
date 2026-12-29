@@ -94,8 +94,7 @@ call('turbo', enabled=1)
 reach('caves', lambda: pos() == START, keys='CROSS', limit=300, every=60, patience=300)
 call('turbo', enabled=0); frames(30)
 if not call('pause').get('ok'): fail('no pause: PSX_X_DEBUG_PAUSE=1 is missing')
-state('save')
-
+room0 = ram(LARA - 24, 2)
 def tap(): return call('audio_wav', path=f'{T}/one.wav', tap=0, start=-1, count=1)['tap_total']
 def audible(): return {t['name']: t['audible'] for t in call('audio_stats')['taps']}
 a0, s0, at, w = audible(), tap(), 0, walker(path)                       # the sound: walk, then guns drawn and fired, walk again
@@ -110,31 +109,34 @@ if not r.get('ok'): fail(f'no sound: {r}')
 os.remove(f'{T}/one.wav')
 say('sound:', samples, 'samples', {k: a1[k] - a0[k] for k in a1}, 'audible, life', life())
 
-def start_pass(replacements, dithering):
-    state('load'); call('dithering', mode=dithering); call('hd_textures', replacements=replacements); step(AFTER_LOAD)
-start_pass(1, 0); before = drawn(); done = []; w = walker(path)
+# Back to the start (memory writes), then the state. The HD pass plays straight on: after a state load the engine no longer applies the pack until
+# the level sends its textures again. Only the original pass loads the state.
+for _ in range(4): poke(LARA, struct.pack('<iii', *START)); poke(LARA - 24, room0); poke(LARA + 14, b'\0\0'); poke(LARA - 14, struct.pack('<h', 1000))
+call('dithering', mode=0); put(1); step(120)
+def play(folder, keys, k):
+    put(1, keys); step(2)
+    if not picture(f'{T}/{folder}/f{k:04d}.png'): fail('no picture')
+state('save'); step(AFTER_LOAD); before = drawn(); done = []; w = walker(path)
 while len(done) < PICTURES:
     keys, n = next(w)
     for _ in range(n // 2):
         if len(done) == PICTURES: break
-        put(1, keys); step(2)
-        if not picture(f'{T}/hd/f{len(done):04d}.png'): fail('no picture')
-        done.append((keys, pos(), life()))
+        play('hd', keys, len(done)); done.append((keys, pos(), life()))
+        if len(done) == 10 and drawn() == before: fail('the HD pack replaces nothing')
         if done[-1][2] <= 0: fail('Lara died during the take')
 hd_draws = drawn() - before
 say('take, hd:', len(done), 'pictures, HD draws', hd_draws, 'end', pos(), 'life', life())
-start_pass(0, 1); before = drawn(); apart = 0
+state('load'); call('dithering', mode=1); call('hd_textures', replacements=0); step(AFTER_LOAD); before = drawn(); apart = 0
 for k, (keys, p, _) in enumerate(done):
-    put(1, keys); step(2)
-    if not picture(f'{T}/original/f{k:04d}.png'): fail('no picture')
-    apart += pos() != p
+    play('original', keys, k); apart += pos() != p
+    if apart and k == 9: fail('the two passes part from the first pictures on')
 off_draws = drawn() - before
 say('take, original:', len(done), 'pictures, HD draws', off_draws, 'end', pos(), '- places that differ from the HD pass:', apart)
 if apart or not hd_draws or off_draws: fail('the two passes are not the same play with and without the pack')
 open(f'{T}/inputs.txt', 'w').write(''.join(f'2 {k or "-"}\n' for k, _, _ in done))
 for k, n in enumerate((60, 220, 400)): shutil.copy(f'{T}/hd/f{n:04d}.png', f'{T}/stills/caves-{k}.png')
 
-start_pass(1, 0); call('continue')                                      # level 2: the level number set to the one before, Lara on the finish square
+call('hd_textures', replacements=1); call('dithering', mode=0); call('continue')   # level 2: the level number set to the one before, Lara on the finish square
 x, y, z, room = level.finish()[0]; poke(CURRENT, struct.pack('<i', 1))
 for _ in range(4): poke(LARA, struct.pack('<iii', x, y, z)); poke(LARA - 24, struct.pack('<h', room))
 for k in range(40):
@@ -144,7 +146,7 @@ for k in range(40):
 else: fail(f'level 2 never came: {current()}')
 for k in range(3): frames(120); still(f'loading-{k}')
 call('turbo', enabled=1); frames(2400); call('turbo', enabled=0); frames(300)
-still('level2-start')
+before = drawn(); frames(120); still('level2-start'); say('level 2: HD draws over 2 s', drawn() - before)
 two = Level('PSXDATA/LEVEL2.PSX')
 wet = sorted(((fl - ce, r, k) for r, (x, z, nz, nx, sec) in enumerate(two.rooms) if two.water[r] for k, (_, _, below, fl, _, ce) in enumerate(sec)
               if below == 255 and fl != -127 and ce != -127 and 0 < k // nz < nx - 1 and 0 < k % nz < nz - 1), reverse=True)
