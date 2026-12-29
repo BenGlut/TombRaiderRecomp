@@ -54,6 +54,7 @@ if [ -n "$LEVELS" ]; then
     mkdir -p "$L/level-$n"; cp -R logs/shots/. "$L/level-$n/"; rm -f logs/shots/*
     grep -E "dump |L[0-9][0-9] |ROUTE|FAILED|unknown|interpreter|sound:" "$L/level-$n.txt" | cut -c1-220; stop; sleep 3
   done
+  ls "$K"/build-release/mods/texture-packs/SLUS-00152-dualpass/replacements > "$L/pack-names.txt" 2>/dev/null
   for d in "$K"/build-release/mods/texture-packs/*/dumps; do [ -d "$d" ] && mkdir -p "$L/dumps" && cp -R "$d"/. "$L/dumps/"; done
   find "$K" -name status.txt -path '*dualpass*' -exec cat {} \;
   [ -z "$bad" ] || { echo "FAILED levels:$bad"; exit 1; }

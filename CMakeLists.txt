@@ -46,8 +46,16 @@ psxrecomp_add_game_runtime(psx-runtime
 
 # HD textures made from the player's disc (tr1.hd-textures): it runs tools/assets/tr1_hdpack.py with the Python that builds the game.
 find_package(Python3 COMPONENTS Interpreter)
+# The launcher makes the pack again when its version is not the tool's: the tool's VERSION is the only place where it is written.
+set(_tool "${CMAKE_CURRENT_SOURCE_DIR}/tools/assets/tr1_hdpack.py")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${_tool}")
+file(STRINGS "${_tool}" _pack_version REGEX "^VERSION = [0-9]+")
+string(REGEX MATCH "[0-9]+" _pack_version "${_pack_version}")
+if(_pack_version STREQUAL "")
+    message(FATAL_ERROR "no VERSION in ${_tool}")
+endif()
 target_sources(psx-runtime PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/mods/plugins/tr1_hd_textures.cpp")
-target_compile_definitions(psx-runtime PRIVATE "TR1_PYTHON=\"${Python3_EXECUTABLE}\"" "TR1_SOURCE_DIR=\"${CMAKE_CURRENT_SOURCE_DIR}\"")
+target_compile_definitions(psx-runtime PRIVATE "TR1_PYTHON=\"${Python3_EXECUTABLE}\"" "TR1_SOURCE_DIR=\"${CMAKE_CURRENT_SOURCE_DIR}\"" "TR1_PACK_VERSION=${_pack_version}")
 
 foreach(_cfg game.toml game_options.toml)
     add_custom_command(TARGET psx-runtime POST_BUILD

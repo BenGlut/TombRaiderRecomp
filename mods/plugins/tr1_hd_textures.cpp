@@ -26,7 +26,7 @@ using namespace PSXRecompV4;
 namespace {
 
 constexpr const char* kTool = "tr1_hdpack.py";
-constexpr int kToolVersion = 1; /* VERSION in tr1_hdpack.py */
+constexpr int kToolVersion = TR1_PACK_VERSION; /* VERSION in tr1_hdpack.py, read by CMakeLists.txt */
 
 struct Pack {
     bool present = false, ours = false, ai_failed = false;
