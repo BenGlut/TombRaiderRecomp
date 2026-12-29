@@ -169,6 +169,9 @@ call('turbo', enabled=1); frames(1800)
 reach('caves', lambda: pos() == START, keys='CROSS', limit=300, every=60, patience=300)
 call('turbo', enabled=0); frames(300)
 if current() != 1: fail(f'not in the Caves: level {current()}')
+# Lara's item is elsewhere in each level: the words that point at it here (the game's own pointers) are read again there
+memory = ram(0x80000000, 0x200000)
+pointers = [a for a in range(0x10000, 0x1FFFFC, 4) if struct.unpack_from('<I', memory, a)[0] == LARA - 48]
 x, y, z, room = level.finish()[0]; poke(CURRENT, struct.pack('<i', 1))
 for _ in range(4): poke(LARA, struct.pack('<iii', x, y, z)); poke(LARA - 24, struct.pack('<h', room))
 for k in range(40):
@@ -179,6 +182,13 @@ else: fail(f'level 2 never came: {current()}')
 for k in range(3): frames(120); still(f'loading-{k}')
 call('turbo', enabled=1); frames(2400); call('turbo', enabled=0); frames(300)
 before = drawn(); frames(120); still('level2-start'); say('level 2: HD draws over 2 s', drawn() - before)
+memory = ram(0x80000000, 0x200000); items = []
+for a in pointers:
+    o = struct.unpack_from('<I', memory, a)[0] - 0x80000000            # Lara: object 0, alive
+    if 0 <= o < 0x1FFF00 and o % 4 == 0 and struct.unpack_from('<h', memory, o + 12)[0] == 0 and 0 < struct.unpack_from('<h', memory, o + 34)[0] <= 1000: items.append(o)
+if not items: fail(f'Lara not found in level 2 ({len(pointers)} pointers)')
+LARA = 0x80000000 + max(set(items), key=items.count) + 48
+say('Lara in level 2:', hex(LARA), pos(), 'life', life(), 'from', len(items), 'pointers')
 two = Level('PSXDATA/LEVEL2.PSX')
 wet = sorted(((fl - ce, r, k) for r, (x, z, nz, nx, sec) in enumerate(two.rooms) if two.water[r] for k, (_, _, below, fl, _, ce) in enumerate(sec)
               if below == 255 and fl != -127 and ce != -127 and 0 < k // nz < nx - 1 and 0 < k % nz < nz - 1), reverse=True)
@@ -190,6 +200,7 @@ for n, (deep, r, k) in enumerate([wet[0], wet[len(wet) // 3], wet[len(wet) // 2]
     frames(150); put(1, 'CROSS'); frames(40); put(1); frames(20)        # one swim stroke, so that she is seen swimming
     for j in range(3): still(f'water-{n}-{j}'); frames(20)
     say('under water at', pos(), 'life', life())
+    if math.hypot(pos()[0] - spot[0], pos()[2] - spot[2]) > 3000 or life() <= 0: fail(f'Lara is not in the water: {pos()}')
 m = call('dispatch_stats').get('miss_total')
 log = open(f'{T}/take.log').read(); hd_draws = int(re.search(r'take, hd: 450 pictures, HD draws (\d+)', log).group(1)); heard = re.search(r'sound: (\d+) samples (\{.*?\}) audible', log)
 open(f'{T}/take.txt', 'w').write(f'''Tomb Raider (USA, SLUS-00152), version of this project's kit, built from it on macOS with the debug tools; take of rule C24
