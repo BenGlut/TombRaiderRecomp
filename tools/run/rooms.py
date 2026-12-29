@@ -14,11 +14,13 @@ class Level:
         def header(o):
             x, z, yb, yt = struct.unpack_from('<iiii', data, o)
             return x % 1024 == 0 and z % 1024 == 0 and 0 <= x < 200000 and 0 <= z < 200000 and yb % 256 == 0 and yt % 256 == 0 and yt < yb and 0 < u32(o + 16) < 30000
-        self.rooms = []; o = start + 6; n = u16(start + 4)
+        self.rooms = []; self.water = []; o = start + 6; n = u16(start + 4)
         for i in range(n):                                  # header, mesh words, portals of 32 bytes, sectors of 8; lights and statics follow
             x, z = struct.unpack_from('<ii', data, o); p = o + 20 + u32(o + 16) * 2; q = p + 2 + u16(p) * 32; nz, nx = u16(q), u16(q + 2)
             sec = [struct.unpack_from('<HHBbBb', data, q + 4 + 8 * k) for k in range(nz * nx)]; end = q + 4 + 8 * nz * nx
             self.rooms.append((x, z, nz, nx, sec))
+            w = end + 2; w += 2 + 20 * u16(w); w += 2 + 20 * u16(w)      # ambient, lights, statics, alternate room, flags
+            self.water.append(bool(u16(w + 2) & 1))
             if i < n - 1:
                 o = end
                 while not header(o): o += 2
