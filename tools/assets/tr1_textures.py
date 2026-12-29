@@ -2,7 +2,7 @@
 
 A level file PSXDATA/*.PSX holds its sound bank (none in a cut scene), then 13 texture pages of 256 x 256 dots in 16 colours, stored as the game sends them to the video
 memory (64 x 256 words), then 1024 palettes of 16 colours (the second half is the first one as seen under water), then, among the level's data, two tables of 16-byte records:
-  a face of the level or of a model: (u0 v0, palette) (u1 v1, page) (u2 v2, -) (u3 v3, kind); a triangle's fourth pair means nothing,
+  a face of the level or of a model: (u0 v0, palette) (u1 v1, page) (u2 v2, -) (u3 v3, kind: opaque, holes or added light); a triangle's fourth pair means nothing,
   a sprite:                          (left top right bottom, four s16) (palette, page) (u0 v0 u1 v1).
 The full screens DELDATA/*.RAW are packed (rnc.py), 384 x 256 dots of 15 bits. The game sends them to the video memory from their 9th line on,
 followed by 8 empty lines, and draws them as a texture of 16 bits (seen on the title)."""
@@ -50,9 +50,14 @@ def parts(data):
     if end > len(data): return None
     return [data[tex + i * PAGE:tex + (i + 1) * PAGE] for i in range(13)], data[clut:end], end
 
-def face(d, o):
+def shaped(d, o):
+    """could this be a face? A face of one colour (all its corners on one dot) is, and draws nothing from the pack"""
     clut, = struct.unpack_from('<H', d, o + 2); page, = struct.unpack_from('<H', d, o + 6); kind, = struct.unpack_from('<H', d, o + 14)
-    if page >= 13 or clut >= 1024 or kind > 1: return None
+    return page < 13 and clut < 1024 and kind <= 2
+
+def face(d, o):
+    if not shaped(d, o): return None
+    clut, = struct.unpack_from('<H', d, o + 2); page, = struct.unpack_from('<H', d, o + 6)
     us = d[o], d[o + 4], d[o + 8], d[o + 12]; vs = d[o + 1], d[o + 5], d[o + 9], d[o + 13]
     if len(set(zip(us[:3], vs[:3]))) < 3: return None
     n = 3 if (us[3], vs[3]) == (0, 0) and min(us[:3]) > 1 else 4      # a triangle's fourth pair is empty
@@ -64,14 +69,15 @@ def sprite(d, o):
     if page >= 13 or clut >= 1024 or not (l < r and t < b and u0 < u1 and v0 < v1) or r - l > 1024 or b - t > 1024: return None
     return page, clut, [(u0, v0, u1, v1)]
 
-def tables(d, start, parse, least):
-    """every record of the runs of at least `least` records that parse: the tables have no fixed place"""
+def tables(d, start, parse, least, between=None):
+    """every record of the runs with at least `least` records that parse: the tables have no fixed place. `between` tells the records that do not parse
+    but do not end a run: a table of faces opens with hundreds of faces of one colour, mixed with the walls' own"""
     for phase in range(0, 16, 2):
         run = []
         for o in range(start + phase, len(d) - 15, 16):
             r = parse(d, o)
             if r: run.append(r)
-            else:
+            elif not (between and between(d, o)):
                 if len(run) >= least: yield from run
                 run = []
         if len(run) >= least: yield from run
@@ -121,8 +127,8 @@ def textures(disc, progress=lambda done, total: None):
         pages, cluts, start = got
         hashes = ['%016X' % xxh3(p) for p in pages]; words = [struct.unpack('<%dH' % (PAGE // 2), p) for p in pages]
         # the title's level file holds the passport and the menus: its tables of faces are short
-        for parse, least in ((face, 12 if path.upper().endswith('/TITLE.PSX') else 40), (sprite, 12)):
-            for page, clut, boxes in tables(data, start, parse, least):
+        for parse, least, between in ((face, 12 if path.upper().endswith('/TITLE.PSX') else 40, shaped), (sprite, 12, None)):
+            for page, clut, boxes in tables(data, start, parse, least, between):
                 # under water the game takes the palette 512 further on, the same colours tinted: both are textures to it
                 for clut, (u0, v0, u1, v1) in ((c, box) for c in ((clut, clut + 512) if clut < 512 else (clut,)) for box in boxes):
                     x = u0 // 4 * 4; w = (u1 // 4 + 1) * 4 - x; y = v0; h = v1 + 1 - y

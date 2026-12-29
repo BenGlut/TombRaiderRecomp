@@ -44,6 +44,8 @@ overlay_region_floor = "0x10000"
 [video]
 renderer = "opengl"
 aspect_ratio = "4:3"
+# The console's dot pattern shows as a checkerboard at 4x (seen on the snow of the Caves and under water, level 9). The player can choose.
+dithering = "off"
 
 [controller]
 default_mode = "digital"

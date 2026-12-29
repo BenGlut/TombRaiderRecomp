@@ -10,7 +10,7 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tr1_textures as t
 import dualpass as d
-VERSION = 2      # raise it when the pictures or the pack's settings change: the launcher then makes the pack again
+VERSION = 3      # raise it when the pictures or the pack's settings change: the launcher then makes the pack again
 CONFIG = 'MaxVRAMWriteSplits: 1024\n'     # the engine's default forgets a page's textures as soon as the game rewrites a part of it
 
 def read(source, only, say):

@@ -59,6 +59,21 @@
 - Loading from the title menu, and the walk to the crystal by hand, are not tested.
 - One frame shows a black rectangle at the lower left with the pistols drawn (`caves-load/018-guns.png`): a missing polygon or a fault, not compared.
 
+## Faces the reader missed (found on level 9, 2026-12-29)
+
+A level's table of faces (a u32 count, then 16-byte records) opens with hundreds of faces of one colour, mixed with real ones, and holds faces of kind 2
+(added light). Both broke the run that tables() follows, so the first textures of the table, walls among them, had no picture: level 9 showed 20 % of
+its draws in HD. Checked against every counted table found (20 files): no face missed now. tools/study/unmatched.py sorts a level's dumps; a dumped name
+is the union of the rectangles of one palette, so read it with the pack's rectangles, not as one texture.
+
+## Dithering (rule C92, 2026-12-29)
+
+Compared with the debug command `dithering` (levels.py, shots `Lxx-dither-0/1/2`), HD on, 4x. "on" (1) is a checkerboard on the snow of the Caves and on
+the walls under water (level 9); "fine" (2) still shows dots in dark walls; "off" (0) is clean, no bands seen. game.toml: `dithering = "off"`.
+
+The HD pack's version is VERSION in tr1_hdpack.py, read by CMakeLists.txt. It was written twice until 6857810: the pack was then made again at every
+start (about 11 minutes on a Mac mini M4).
+
 ## Commands
 
 Heavy jobs go to the Mac minis through `shared/pool.py <kind> <folder> tr1-... '<command>'` (rules C66, C69, C71), not run on this Mac. Debug port 4476. The disc is read from `ISO/`, which git ignores.

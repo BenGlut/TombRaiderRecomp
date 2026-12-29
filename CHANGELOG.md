@@ -7,6 +7,8 @@ Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the p
 - HD textures under water too: the game draws a tinted copy of each texture there, which the pack lacked.
 - HD title, loading, credits and end screens, to their right edge (a fix in the engine).
 - HD textures in the cut scenes.
+- HD on walls and lights that had stayed native: the first textures of each level's table were not read.
+- The console's dot pattern (dithering) is off: it showed as a checkerboard. It can be turned on again in the settings.
 - The HD pack is made again at the next start with the switch on.
 
 ## 0.1.0 (2026-12-28)
