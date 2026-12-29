@@ -87,8 +87,8 @@ Version 0.2.0. psxrecomp 78f78304f7; recomp-ui c40e9d59d1
 - `run.sh`: <build folder> <script.py> [arguments]: start the game hidden and silent on port 4476 with its own memory cards, run the script, stop the game.
 - `soak.py`: <minutes>: on the running game (after caves.py load), at the console's speed, the pad keeps playing on the spot: turn, draw, fire, jump, open the ...
 - `steps.py`: what every route needs, any game.
-- `take.py`: <folder>: the take of the site's film (rule C24).
-- `take.sh`: kit <kit.zip> <new kit folder> | take.sh film <kit folder>: the site's film take (rule C24), two jobs (each under 45 minutes). kit: the kit set up as ...
+- `take.py`: <folder> [stills]: the take of the site's film (rule C24).
+- `take.sh`: kit <kit.zip> <new kit folder> | take.sh film <kit folder> | take.sh stills <kit folder>: the site's film take (rule C24), in jobs under 45 minutes. ...
 - `title.py`: from the title screen, the passport's Load Game brings the save of the card back (caves.py save made it).
 - `walk.py`: "<steps>": press what the steps say and take a picture after each; for finding the way through a menu whose memory is not known.
 
@@ -150,7 +150,7 @@ A line `{1: a, 2: b}[DISC]` gives the address in each edition of the table above
 - `tools/run/soak.py`
   - 9: LARA, LEVEL, CAVES = 0x80176844, 0x80087668, 1 # x, y, z of Lara's item (her life is 14 bytes before); the level's number (1 = the Caves)
 - `tools/run/take.py`
-  - 12: T = os.path.abspath(sys.argv[1]); LARA, START, CURRENT = 0x80176844, (75264, 3072, 3584), 0x80087668
+  - 13: T = os.path.abspath(sys.argv[1]); STILLS = sys.argv[2:] == ['stills']; LARA, START, CURRENT = 0x80176844, (75264, 3072, 3584), 0x80087668
 - `tools/run/title.py`
   - 6: def pos(): return struct.unpack('<iii', ram(0x80176844, 12))
 - `NOTES.md`
