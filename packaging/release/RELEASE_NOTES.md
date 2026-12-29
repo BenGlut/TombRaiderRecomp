@@ -17,7 +17,7 @@ The HD pack is made again at the next start with the switch on: 34,314 pictures,
 
 **Not tested or not there**
 
-No person has played it. The cut scenes were not watched by the script, levels other than 1, 3, 4, 7 and 9 were not drawn, and Windows, Linux and a
-real controller are not tested. Water bubbles and a few water tints keep their original pictures.
+No person has played it. The cut scenes were not watched by the script, levels other than 1, 3, 4, 7 and 9 were not drawn, and a real controller is not
+tested. Windows and Linux were not tried with 0.2.0 (the README says what was tried with 0.1.0). Water bubbles and a few water tints keep their original pictures.
 
 **Disc:** Tomb Raider (USA) (Rev 6), SLUS-00152, with its `.cue` and all 57 `.bin` files.
