@@ -129,6 +129,9 @@ the screens from the start. Run them with `LEVELS="7 dump" tools/run/kit.sh <kit
   running is 0.2.0 709 s after that opening (rebuild and new pack); the save loads; 2,398,583 of 3,047,872 draws in HD.
 - Fresh install, `SOAK=20`: set up and started 188 s after unzip; the HD opening 601 s (the pack is made); 20.0 minutes, 60.00 pictures a second,
   slowest minute 59.99, 0 sound gaps, 0 unknown dispatches.
+- The same, run again with the test of rule C98 (Lara's life and place read every half minute): played 20.0 of 20.0 minutes, 0 deaths, sound heard
+  61 s, 60.00 a second, slowest minute 59.99, 0 sound gaps. One picture every two minutes looked at: alive and in the level in all. The 0.1.0 test
+  of 30 minutes, same spot: its minute lines show a new place each minute (heard 88 s); its pictures were not kept.
 - `LEVELS="9 3 4 7"`: level 9 115,230 of 173,684 draws in HD (20 % before the face reader was fixed), level 3 129,644 of 184,680, level 4 131,673 of
   187,538, level 7 215,664 of 277,804; 0 decode evictions, 0 unknown dispatches. Sound underruns over the whole script run: 0, 1, 1, 1.
 - What stays native: of 34,314 textures that the reader finds, all are in the pack. The level dumps' names absent from the pack are joins of packed

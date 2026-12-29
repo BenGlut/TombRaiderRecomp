@@ -103,8 +103,8 @@ area = "First level (Caves)"
 state = "Explored; its end and the next level reached by moving to the exit"
 
 [[status]]
-area = "20 minutes in the Caves, from the kit"
-state = "60.00 pictures a second, no gap in the sound, by a script, on an Apple M4"
+area = "20 minutes of play on one spot of the Caves, from the kit"
+state = "60.00 pictures a second, no gap in the sound (effects only, heard 61 s), by a script, on an Apple M4"
 
 [[status]]
 area = "Sound and CD music"

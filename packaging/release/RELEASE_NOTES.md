@@ -12,7 +12,8 @@ The HD pack is made again at the next start with the switch on: 34,314 pictures,
 **Tried, from the macOS kit, by a script on a Mac mini M4**
 
 - 0.2.0 unzipped over an installed 0.1.0: the setup window asked to rebuild, the game started as 0.2.0, the save loaded.
-- A fresh install, a save, a load, then 20 minutes in the first level: 60.00 pictures a second sent to the screen, 59.99 in the slowest minute, no gap in the sound.
+- A fresh install, a save, a load, then 20 minutes of play around one spot of the first level: 60.00 pictures a second sent to the screen, 59.99 in the slowest minute, no gap in the sound
+  (that spot has no music: sound effects were heard for 61 s).
 - HD replaces 79 % of the textured draws in the Caves and 66 to 78 % in levels 3, 4, 7 and 9 (reached by a write in memory, not played). Most of the rest are faces in one flat colour.
 
 **Not tested or not there**
