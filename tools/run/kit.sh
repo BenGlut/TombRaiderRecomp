@@ -69,7 +69,9 @@ if [ -n "$UPDATE" ]; then
   open_kit old-hd 1500 "$(play old-hd)"; stop; sleep 3
   old=$(cat "$K/build-release/psx_game_version.txt"); unzip -oq "$Z" -d "$K" || exit 1; debug_port
   echo "unzipped $(cat "$K/VERSION") over the built $old"
-  open_kit update 2400 "$(echo "$setup" | sed "s/open-/update-/g")"
+  # the built game prepares the newer HD pack after its restart and then waits for PLAY: more clicks (the launcher reads 64 commands)
+  u="$(echo "$setup" | sed "s/open-/update-/g; s/;wait:100000000$//")"; for i in $(seq 26); do u="$u;wait:1800;click:969,820"; done
+  open_kit update 1800 "$u;wait:100000000"
   grep -m1 "codegen_setup: " "$L/update.log" || { echo "FAILED: the setup did not ask for the update"; exit 1; }
   new=$(cat "$K/build-release/psx_game_version.txt"); echo "the game running is $new"; [ "$new" = "$(cat "$K/VERSION")" ] || exit 1
   stop; sleep 3
