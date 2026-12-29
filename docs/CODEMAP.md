@@ -118,10 +118,12 @@ By edition (the column DISC of the table above; 1 = `game.toml`). Empty = not kn
 | name | 1 | where |
 |---|---|---|
 | CURRENT | 0x80087668 | `tools/run/levels.py` |
+| LEVEL | 0x80087668 | `tools/run/soak.py` |
 | LARA | 0x80176844 | `tools/run/caves.py` |
 | LARA | 0x80176844 | `tools/run/end.py` |
 | LARA | 0x80176844 | `tools/run/film.py` |
 | LARA | 0x80176844 | `tools/run/levels.py` |
+| LARA | 0x80176844 | `tools/run/soak.py` |
 
 ## Addresses of the game, where they are used
 A line `{1: a, 2: b}[DISC]` gives the address in each edition of the table above. For another edition: `tools/study/two_programs.py`.
@@ -143,7 +145,7 @@ A line `{1: a, 2: b}[DISC]` gives the address in each edition of the table above
   - 12: LARA, START = 0x80176844, (75264, 3072, 3584)
   - 13: CURRENT = 0x80087668 # the level being played; the loader reads the file name of this number
 - `tools/run/soak.py`
-  - 17: say(f'minute {len(rates)}: {rates[-1]:.2f} VBlanks a second, sound gaps {gaps() - g0}, Lara at {struct.unpack("<iii", ram(0x80176844, 12))}')
+  - 9: LARA, LEVEL, CAVES = 0x80176844, 0x80087668, 1 # x, y, z of Lara's item (her life is 14 bytes before); the level's number (1 = the Caves)
 - `tools/run/title.py`
   - 6: def pos(): return struct.unpack('<iii', ram(0x80176844, 12))
 - `NOTES.md`
