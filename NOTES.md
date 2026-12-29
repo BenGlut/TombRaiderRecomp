@@ -138,6 +138,12 @@ the screens from the start. Run them with `LEVELS="7 dump" tools/run/kit.sh <kit
   faces (checked on the disc), except four pictures whose palette as drawn matches no level file byte for byte although its visible colours do (bubble:
   palettes 86 or 332; water tints: 548 and 598): the game changes some entries at run time. For 0.3.0: add those four pictures (read their palettes from video memory).
 
+## The 0.2.0 film take (2026-12-29, tools/run/take.sh)
+
+On BB8, `hero/take-0.2.0/` (not in git): `hd/` and `original/` f0000-f0449 (1280x720, same play), `sound.wav` (30 s), 8 `stills/`, `take.txt`.
+For 0.3.0: loading a save state of the emulator drops the HD textures until the level is loaded again (no `.hdres` file is written with this pack), so a
+player who loads a state sees the original pictures; the game's own save and load is not the same path (it loads the level again).
+
 ## The 0.1.0 proofs (2026-12-28, scripts on a Mac mini M6)
 
 - Title, Load Game (tools/run/title.py): the passport's Load Game lists Caves and City of Vilcabamba and loads the save made at the end of the Caves
