@@ -2,6 +2,13 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.2.0 (2026-12-29)
+
+- HD textures under water too: the game draws a tinted copy of each texture there, which the pack lacked.
+- HD title, loading, credits and end screens, to their right edge (a fix in the engine).
+- HD textures in the cut scenes.
+- The HD pack is made again at the next start with the switch on.
+
 ## 0.1.0 (2026-12-28)
 
 - The game builds from your disc and starts with the OpenBIOS of the kit.

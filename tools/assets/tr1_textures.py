@@ -1,11 +1,14 @@
 """tr1_textures.py: the textures of Tomb Raider (PlayStation, 1996), read from the player's own disc. Python 3, standard library only.
 
-A level file PSXDATA/*.PSX holds its sound bank, then 13 texture pages of 256 x 256 dots in 16 colours, stored as the game sends them to the video
-memory (64 x 256 words), then 1024 palettes of 16 colours, then, among the level's data, two tables of 16-byte records:
+A level file PSXDATA/*.PSX holds its sound bank (none in a cut scene), then 13 texture pages of 256 x 256 dots in 16 colours, stored as the game sends them to the video
+memory (64 x 256 words), then 1024 palettes of 16 colours (the second half is the first one as seen under water), then, among the level's data, two tables of 16-byte records:
   a face of the level or of a model: (u0 v0, palette) (u1 v1, page) (u2 v2, -) (u3 v3, kind); a triangle's fourth pair means nothing,
-  a sprite:                          (left top right bottom, four s16) (palette, page) (u0 v0 u1 v1)."""
+  a sprite:                          (left top right bottom, four s16) (palette, page) (u0 v0 u1 v1).
+The full screens DELDATA/*.RAW are packed (rnc.py), 384 x 256 dots of 15 bits. The game sends them to the video memory from their 9th line on,
+followed by 8 empty lines, and draws them as a texture of 16 bits (seen on the title)."""
 import collections, os, struct
 from xxh3 import xxh3
+import rnc
 
 class Disc:
     """the files of a raw disc image (2352 bytes a sector): a .cue or its data track"""
@@ -40,7 +43,7 @@ class Disc:
 PAGE = 32768
 def parts(data):
     """-> (13 pages, the 1024 palettes, where the level's data starts), or None when this is not a level file"""
-    if len(data) < 64 or data[4:8] != b'pBAV': return None
+    if len(data) < 64 or not (data[4:8] == b'pBAV' or data[:8] == bytes(8)): return None    # a cut scene has no sound bank
     p = 4 + struct.unpack_from('<I', data, 0)[0]
     if p + 4 > len(data): return None
     tex = p + 4 + struct.unpack_from('<I', data, p)[0]; clut = tex + 13 * PAGE; end = clut + 1024 * 32
@@ -73,6 +76,41 @@ def tables(d, start, parse, least):
                 run = []
         if len(run) >= least: yield from run
 
+def fewer(colours, most=255):
+    """the same picture in at most `most` colours besides the holes (0): median cut over its 15-bit colours, what the pack's passes can take"""
+    count = collections.Counter(c for c in colours if c)
+    if len(count) <= most: return colours
+    boxes = [list(count)]
+    def spread(box): return max((max(c >> s & 31 for c in box) - min(c >> s & 31 for c in box), s) for s in (0, 5, 10))
+    while len(boxes) < most:
+        box = max((b for b in boxes if len(b) > 1), key=lambda b: spread(b)[0] * sum(count[c] for c in b) ** 0.5)
+        s = spread(box)[1]; box.sort(key=lambda c: c >> s & 31); half = sum(count[c] for c in box) / 2; n = cut = 0
+        while n < half and cut < len(box) - 1: n += count[box[cut]]; cut += 1
+        boxes.remove(box); boxes += [box[:cut], box[cut:]]
+    to = {0: 0}
+    for box in boxes:
+        total = sum(count[c] for c in box)
+        r, g, b = (round(sum((c >> s & 31) * count[c] for c in box) / total) for s in (0, 5, 10))
+        one = r | g << 5 | b << 10 or 0x8000
+        for c in box: to[c] = one
+    return [to[c] for c in colours]
+
+def screens(disc):
+    """-> {name: (width, height, see-through, 15-bit colours)} for the full screens; a colour of 0 is a hole"""
+    out = {}
+    for path in sorted(disc.files):
+        if not (path.upper().startswith('DELDATA/') and path.upper().endswith('.RAW')): continue
+        try: data = rnc.unpack(disc.read(path))
+        except ValueError: continue
+        if len(data) != 384 * 256 * 2: continue
+        sent = data[8 * 768:] + bytes(8 * 768)
+        colours = [0 if v == 0 else v & 0x7fff or 0x8000 for v in struct.unpack('<%dH' % (384 * 256), sent)]
+        name = 'texupload-C16-%016X-384x256-%%d-0-%%dx256.png' % xxh3(sent); colours = fewer(colours)
+        out[name % (0, 384)] = 384, 256, False, colours
+        # the game draws it in two pieces, 256 and 128 dots wide: the engine takes the whole for the first only, so the second has its own name
+        out[name % (256, 128)] = 128, 256, False, [c for y in range(256) for c in colours[y * 384 + 256:y * 384 + 384]]
+    return out
+
 def textures(disc, progress=lambda done, total: None):
     """-> {name under which the engine asks for it: (width, height, see-through, 15-bit colours)}; a colour of 0 is a hole"""
     files = sorted(p for p in disc.files if p.upper().startswith('PSXDATA/') and p.upper().endswith('.PSX'))
@@ -82,9 +120,11 @@ def textures(disc, progress=lambda done, total: None):
         if not got: continue
         pages, cluts, start = got
         hashes = ['%016X' % xxh3(p) for p in pages]; words = [struct.unpack('<%dH' % (PAGE // 2), p) for p in pages]
-        for parse, least in ((face, 40), (sprite, 12)):
+        # the title's level file holds the passport and the menus: its tables of faces are short
+        for parse, least in ((face, 12 if path.upper().endswith('/TITLE.PSX') else 40), (sprite, 12)):
             for page, clut, boxes in tables(data, start, parse, least):
-                for u0, v0, u1, v1 in boxes:
+                # under water the game takes the palette 512 further on, the same colours tinted: both are textures to it
+                for clut, (u0, v0, u1, v1) in ((c, box) for c in ((clut, clut + 512) if clut < 512 else (clut,)) for box in boxes):
                     x = u0 // 4 * 4; w = (u1 // 4 + 1) * 4 - x; y = v0; h = v1 + 1 - y
                     if w < 4 or h < 2: continue
                     pal = struct.unpack_from('<16H', cluts, clut * 32)
@@ -96,4 +136,5 @@ def textures(disc, progress=lambda done, total: None):
                     name = 'texupload-P4-%s-%016X-64x256-%d-%d-%dx%d-P0-%d.png' % (hashes[page], xxh3(cluts[clut * 32:clut * 32 + 2 * (high + 1)]), x, y, w, h, high)
                     colours = [0 if pal[v] == 0 else pal[v] & 0x7fff or 0x8000 for v in index]
                     if any(colours): out[name] = w, h, semi, colours
+    out.update(screens(disc))
     return out

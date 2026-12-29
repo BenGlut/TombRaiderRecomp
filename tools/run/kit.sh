@@ -2,7 +2,8 @@
 # kit.sh <kit.zip> <new folder>   the macOS kit as a new player gets it, by clicks in its windows (rule C80, after Crash Bandicoot 2's kit.sh):
 #   unzip into an empty folder, open, "Generate & rebuild", "Confirm BIOS and Disc", PLAY; the Caves, a save at the crystal; quit; HD Textures on;
 #   open again, PLAY (the launcher makes the pack), New Game, the save loaded, and the pack must replace draws. No file is copied by hand.
-# SOAK=30 in the environment: then 30 minutes of play at the console's speed (soak.py).
+# SOAK=20 in the environment: then 20 minutes of play at the console's speed (soak.py, rule C88).
+# LEVELS="2 3" in the environment: in place of the save and load, each of these levels is visited with HD on (levels.py), one opening each.
 # The disc is given with --disc at the first opening: the system's file window cannot be scripted. Pictures and logs in logs/kit.
 source "$(dirname "$0")/env.sh"; Z="$1"; K="$2"; L="$W/logs/kit"; CUE="$W/$(ls ISO/*.cue | head -1)"; rm -rf "$L"; mkdir -p "$L" logs/shots
 [ -e "$K" ] && { echo "$K exists"; exit 2; }
@@ -38,9 +39,26 @@ PY
 export CARD="$K/saves/card1.mcd:$K/build-release/saves/card1.mcd"
 open_kit open 2400 "$setup" --disc "$CUE"
 echo "set up and started $(( $(date +%s) - T )) s after unzip"
-route save; stop; sleep 3
+[ -n "$LEVELS" ] || route save
+stop; sleep 3
 M="$K/build-release/mods"; [ -d "$M" ] || { echo "FAILED: no $M"; exit 1; }
 printf 'format_version = 2\n\n[[package]]\nid = "tr1.hd-textures"\nversion = "1.0.0"\n\n[[feature]]\npackage_id = "tr1.hd-textures"\nid = "hd-textures"\nenabled = true\n' > "$M/state.toml"
+if [ -n "$LEVELS" ]; then
+  cp tools/assets/*.py "$K/tools/assets/"    # the pack is made with the project's reader, newer than the kit's
+  bad=""
+  for n in $LEVELS; do
+    for c in "$K"/build-release/mods/texture-packs/*/; do       # dumps of 16-bit textures too, once the pack is there (made by the first opening)
+      [ -d "$c" ] && ! grep -qs DumpC16Textures "${c}config.yaml" && echo 'DumpC16Textures: true' >> "${c}config.yaml"; done
+    open_kit "level-$n" 1500 "$(play "level-$n")"; rm -f logs/shots/*
+    "$PY" tools/run/levels.py "$n" > "$L/level-$n.txt" 2>&1 || bad="$bad $n"
+    mkdir -p "$L/level-$n"; cp -R logs/shots/. "$L/level-$n/"; rm -f logs/shots/*
+    grep -E "dump |L[0-9][0-9] |ROUTE|FAILED|unknown|interpreter|sound:" "$L/level-$n.txt" | cut -c1-220; stop; sleep 3
+  done
+  for d in "$K"/build-release/mods/texture-packs/*/dumps; do [ -d "$d" ] && mkdir -p "$L/dumps" && cp -R "$d"/. "$L/dumps/"; done
+  find "$K" -name status.txt -path '*dualpass*' -exec cat {} \;
+  [ -z "$bad" ] || { echo "FAILED levels:$bad"; exit 1; }
+  echo "LEVELS OK"; exit 0
+fi
 open_kit again 1500 "$(play again)"                # no --disc: the choice must have been kept
 route load
 "$PY" -c 'import sys; sys.path.insert(0, "tools/run"); from dbg import call; h = call("hd_textures"); print("HD:", {k: h.get(k) for k in ("replacement_count", "draw_queries", "applied_draws")}); sys.exit(0 if h.get("applied_draws") else "FAILED: the HD pack replaced nothing")' || exit 1

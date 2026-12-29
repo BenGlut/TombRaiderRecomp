@@ -81,8 +81,7 @@ Measured in the Caves (tools/run/hd.sh, 30 s standing at the start): 426,022 of 
 sound underruns 0. In one frame's polygons (tools/study/prims.py, 912 textured): 637 (69.8 %) inside a rectangle of the pack, 257 (28.2 %) use a
 single texel as a flat colour (palettes 244-246: nothing to redraw), 18 (2.0 %) from pages or palettes outside the level's. Not checked: other
 levels, the title and inventory screens.
-Not read yet (0.2.0): the cutscenes played by the game engine (PSXDATA/CUT1-4.PSX: same layout as a level without its sound bank at the head, so
-tr1_textures.py skips them), the loading and title screens (DELDATA/*.RAW, compressed and written straight to the screen) and MENU.FF (not read).
+Not read: MENU.FF (the start menu that advertises other games, MDEC pictures decoded by the console) and CACKLOGO.RAW (a logo).
 
 Look at 4x (tools/run/hd_look.sh, two views at the start of the Caves, one run with the pack and one without; 28,397 and 53,376 draws replaced
 over 120 VBlanks with it, 0 without): no seam seen between tiles; footprints and ice come out smoother; the AI pass turns the grain of the snow into
@@ -92,6 +91,22 @@ Switching the pack on or off during a game replaces nothing until the level uplo
 Scene by scene (tools/run/hd_scenes.sh, docs/hd-coverage.json, applied / textured draws): films at the start 0 %, title with ring and passport
 7.8 % (its background is a full screen picture), Caves standing 73.1 %, inventory 28.8 % (behind it, the screen of the game again), Caves running
 and firing 82.2 %. Unknown code 0, sound underruns 0.
+
+Since 0.1.0 (work-0.2.0, 2026-12-29), read too:
+- Water. Under water the game asks for the same rectangle with the palette 512 further on (the second half of the palettes is the first, tinted).
+  The pack names both: 31,104 names, 14 s to read. Level 7 went from 1,748 of 278,731 draws replaced to 173,399 of 278,743; level 9 from 3,946 of
+  173,144 to 34,469 of 173,132.
+- Cutscenes: CUT1-4.PSX (no sound bank: 8 zero bytes).
+- Full screens DELDATA/*.RAW (RNC method 2, tools/assets/rnc.py): 384x256 of 15 bits, sent from their 9th line plus 8 empty lines, drawn as a texture
+  of 16 bits in two pieces, 256 and 128 dots wide: the pack names both.
+- The second piece needed the engine: the pictures sit at the right edge of video memory, the page of the 128 dot piece hangs over it, and the
+  matcher refused such a page (engine branch tr1-wide-picture-20261229, 78f7830, test `edge_page`). Title: right strip 0.53 mean difference with
+  and without the pack before, 2.67 after; no seam seen.
+- Under water, HD and original are equally bright: the mean of eight pictures of level 7, 16 VBlanks apart, is 58.6 / 118.5 / 92.6 with the pack and
+  59.3 / 119.7 / 93.5 without (the light moves: single pictures range from 52 to 67 in red both ways).
+
+Every level: tools/run/levels.py <n> writes the level number (0x80087668) one short and puts Lara on the Caves' finish square; `levels.py dump` walks
+the screens from the start. Run them with `LEVELS="7 dump" tools/run/kit.sh <kit.zip> <folder>`.
 
 ## The 0.1.0 proofs (2026-12-28, scripts on a Mac mini M6)
 
