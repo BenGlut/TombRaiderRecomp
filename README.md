@@ -83,8 +83,10 @@
 | <img src="docs/readme/i-hd.svg" width="24" height="24" alt=""> | **HD textures** | On by the launcher's switch: the textures of the levels (under water too), of the cut scenes and of the title, loading and end screens, four times larger, made on your computer before the next start (about 10 minutes and 1.8 GB on a Mac mini M4). Of the textured draws, 79 % are replaced in the Caves and 66 to 78 % in levels 3, 4, 7 and 9; most of the rest are faces in one flat colour. The water bubbles and a few water tints keep their original pictures. The second pass gives the grain of the snow soft marks that the original does not have |
 | <img src="docs/readme/i-disc.svg" width="24" height="24" alt=""> | **BIOS** | None to find: the free OpenBIOS is built in |
 
-This is an **early version**. A script played it on macOS (Apple Silicon); no person has played it yet, a real controller, Windows and
-Linux are not tested. [NOTES.md](NOTES.md) has every check with its figures. Tell us how far you get:
+This is an **early version**. A script played it on macOS (Apple Silicon); no person has played it yet, and a real
+controller is not tested. On a Windows 11 PC (Core i5-6500, Intel HD Graphics 530) a script built the 0.1.0 kit and ran Lara through the
+start of the Caves; speed and sound were not measured there. On Linux: installed from the kit on a fresh Ubuntu 24.04 (x86-64) with the packages below; the game starts. Speed,
+sound and a graphics card were not tested there. [NOTES.md](NOTES.md) has every check with its figures. Tell us how far you get:
 [open an issue](https://github.com/BenGlut/TombRaiderRecomp/issues) with your system and the place in the game.
 
 ## Play in four steps
