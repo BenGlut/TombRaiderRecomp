@@ -2,7 +2,7 @@
 
 Written by a script before each commit (format 2); do not edit. A better line here = a better first sentence in the file.
 
-Version 0.2.0. psxrecomp 78f78304f7; recomp-ui c40e9d59d1
+Version 0.3.0. psxrecomp 1acccd5cf4; recomp-ui c40e9d59d1
 
 ## Editions of the disc: one program each
 | serial | disc | DISC | configuration | load | entry | code size | known functions | generated in | md5 of track 1 |
@@ -53,6 +53,7 @@ Version 0.2.0. psxrecomp 78f78304f7; recomp-ui c40e9d59d1
 ## tools
 - `checks.py`: [folder]: quick checks of a game repository, without a build and without game data.
 - `heavy_lock.sh`: shared from the notes folder (shared/heavy_lock.sh), v7: a queue inside the same queue does not block, a priority is a head start, three hours for 1, ...
+- `strip_setup_test_data.py`: Remove memory-card and save-state data from player setup kits.
 
 ## tools/assets
 - `dualpass.py` [source --out --ai --gpu --ai-cache --directml --launcher --jobs]: "DualPass HD", one tool for every game.

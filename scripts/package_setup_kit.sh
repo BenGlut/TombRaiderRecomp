@@ -86,3 +86,6 @@ if (( ${#present[@]} )); then
   zip -q -d "${ZIP}" "${present[@]}"
   echo "removed from the kit: ${present[*]}"
 fi
+
+# The engine's own tests carry captured memory cards: none of them, and no state, goes into a kit.
+python3 tools/strip_setup_test_data.py "${ZIP}"

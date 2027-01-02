@@ -1,4 +1,4 @@
-psxrecomp=78f78304 (78f78304f7ff1f5c8eb63fb76cf37ef3a7a416a5) BenGlut/psxrecomp tr1-wide-picture-20261229 = kit-common-next 042dc5e4 (RetroPortingToolKit/psxrecomp 5756c2ed + our shared commits, the same for every game) + 1 commit: an HD texture page may hang over the right edge of VRAM, without which the last 128 columns of the full screen pictures stay native.
+psxrecomp=1acccd5c (1acccd5cf42257a1b9a0023ef66f51b0e4b4ab23) BenGlut/psxrecomp = the shared engine of Micro Machines V3 0.15.1 (kit-common-next-8): it holds our wide-page commit and keeps HD textures beside a save state
 recomp-ui=c40e9d5 (c40e9d59d172b690ccc05fec3c3f59acc91ba279) BenGlut/recomp-ui micro-machines-v3-kit = upstream 298a4c5 + 1 commit
 recomp-net=c28e239 (c28e2391e2f2cb639c08b2ff24bb030248b8cd4f)
 retcomm-rbengine=28a2a47 (28a2a472986a7d692d0378a22e756b0936413507)

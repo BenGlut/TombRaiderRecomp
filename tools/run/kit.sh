@@ -66,8 +66,9 @@ if [ -n "$LEVELS" ]; then
   [ -z "$bad" ] || { echo "FAILED levels:$bad"; exit 1; }
   echo "LEVELS OK"; exit 0
 fi
+hd() { "$PY" -c 'import sys; sys.path.insert(0, "tools/run"); from dbg import call; h = call("hd_textures"); print("HD:", {k: h.get(k) for k in ("replacement_count", "draw_queries", "applied_draws")}); sys.exit(0 if h.get("applied_draws") else "FAILED: the HD pack replaced nothing")'; }
 if [ -n "$UPDATE" ]; then
-  open_kit old-hd 1500 "$(play old-hd)"; stop; sleep 3
+  open_kit old-hd 1500 "$(play old-hd)"; route load; echo -n "before the update, same route: "; hd || exit 1; stop; sleep 3
   old=$(cat "$K/build-release/psx_game_version.txt"); unzip -oq "$Z" -d "$K" || exit 1; debug_port
   echo "unzipped $(cat "$K/VERSION") over the built $old"
   # the built game prepares the newer HD pack after its restart and then waits for PLAY: more clicks (the launcher reads 64 commands)
@@ -79,8 +80,8 @@ if [ -n "$UPDATE" ]; then
 fi
 open_kit again 1500 "$(play again)"                # no --disc: the choice must have been kept
 route load
-"$PY" -c 'import sys; sys.path.insert(0, "tools/run"); from dbg import call; h = call("hd_textures"); print("HD:", {k: h.get(k) for k in ("replacement_count", "draw_queries", "applied_draws")}); sys.exit(0 if h.get("applied_draws") else "FAILED: the HD pack replaced nothing")' || exit 1
+hd || exit 1
 if [ -n "$SOAK" ]; then "$PY" tools/run/soak.py "$SOAK" > "$L/soak.txt" 2>&1; rc=$?; mkdir -p "$L/soak"; cp logs/shots/*minute* "$L/soak/" 2>/dev/null
-  grep -E "minute|soak:|counted|state (save|load)|audible|unknown|interpreter|sound:|ROUTE|FAIL" "$L/soak.txt" | cut -c1-220; [ $rc = 0 ] || exit $rc; fi
+  grep -E "minute|soak:|counted|state (save|load)|after a state|audible|unknown|interpreter|sound:|ROUTE|FAIL" "$L/soak.txt" | cut -c1-220; [ $rc = 0 ] || exit $rc; fi
 stop; find "$K" -name status.txt -path '*dualpass*' -exec cat {} \;
 echo "KIT OK"

@@ -50,6 +50,15 @@ def parts(data):
     if end > len(data): return None
     return [data[tex + i * PAGE:tex + (i + 1) * PAGE] for i in range(13)], data[clut:end], end
 
+# Palettes the game changes before it draws with them (the water's bubble and tints): entries that the picture does not use differ from the disc's, so the
+# engine asks under another palette hash. Each line: that hash, then one place of the disc drawn with it (page, left, top, width, height, lowest and highest
+# entry used, palette number). Every rectangle with the same colours gets the name too.
+RUNTIME = (('F5DBE8593CB47C95', '006464002B203BE3', 16, 176, 16, 16, 1, 15, 88),
+           ('045E5E3EF861E245', '238719670DF9243E', 184, 112, 56, 55, 4, 15, 86),
+           ('AFB6523D2114E034', '23CE0376A5C55B21', 0, 120, 40, 32, 1, 6, 582),
+           ('C3DAED524E68AA9A', '34AEF7400255A120', 152, 128, 40, 24, 4, 12, 548),
+           ('B0DD7EF86F4F71F4', 'B6F7F51EA9DB48EB', 0, 16, 16, 16, 4, 14, 519))
+
 def shaped(d, o):
     """could this be a face? A face of one colour (all its corners on one dot) is, and draws nothing from the pack"""
     clut, = struct.unpack_from('<H', d, o + 2); page, = struct.unpack_from('<H', d, o + 6); kind, = struct.unpack_from('<H', d, o + 14)
@@ -120,12 +129,16 @@ def screens(disc):
 def textures(disc, progress=lambda done, total: None):
     """-> {name under which the engine asks for it: (width, height, see-through, 15-bit colours)}; a colour of 0 is a hole"""
     files = sorted(p for p in disc.files if p.upper().startswith('PSXDATA/') and p.upper().endswith('.PSX'))
-    out = {}; seen = set()
+    out = {}; seen = set(); near = []; wanted = {}; ranges = {r[6:8] for r in RUNTIME}
     for i, path in enumerate(files):
         progress(i, len(files)); data = disc.read(path); got = parts(data)
         if not got: continue
         pages, cluts, start = got
         hashes = ['%016X' % xxh3(p) for p in pages]; words = [struct.unpack('<%dH' % (PAGE // 2), p) for p in pages]
+        for ref, page_hash, x, y, w, h, low, high, clut in RUNTIME:
+            if page_hash in hashes and ref not in wanted:
+                m = words[hashes.index(page_hash)]; pal = struct.unpack_from('<16H', cluts, clut * 32)
+                wanted[ref] = low, high, {v: pal[v] for j in range(h) for k in range(w) for v in [m[(y + j) * 64 + (x + k) // 4] >> ((x + k) % 4 * 4) & 15]}
         # the title's level file holds the passport and the menus: its tables of faces are short
         for parse, least, between in ((face, 12 if path.upper().endswith('/TITLE.PSX') else 40, shaped), (sprite, 12, None)):
             for page, clut, boxes in tables(data, start, parse, least, between):
@@ -141,6 +154,12 @@ def textures(disc, progress=lambda done, total: None):
                     high = max(index); semi = False             # the face, not the palette, says see-through: the ordinary name serves both
                     name = 'texupload-P4-%s-%016X-64x256-%d-%d-%dx%d-P0-%d.png' % (hashes[page], xxh3(cluts[clut * 32:clut * 32 + 2 * (high + 1)]), x, y, w, h, high)
                     colours = [0 if pal[v] == 0 else pal[v] & 0x7fff or 0x8000 for v in index]
-                    if any(colours): out[name] = w, h, semi, colours
+                    if any(colours):
+                        out[name] = w, h, semi, colours
+                        if (min(index), high) in ranges: near.append((hashes[page], x, y, w, h, min(index), high, index, pal, colours))
+    for page_hash, x, y, w, h, low, high, index, pal, colours in near:
+        for ref, (ref_low, ref_high, entries) in wanted.items():
+            if (low, high) == (ref_low, ref_high) and all(v in entries and (entries[v] == 0) == (pal[v] == 0) and entries[v] & 0x7fff == pal[v] & 0x7fff for v in set(index)):
+                out['texupload-P4-%s-%s-64x256-%d-%d-%dx%d-P%d-%d.png' % (page_hash, ref, x, y, w, h, low, high)] = w, h, False, colours
     out.update(screens(disc))
     return out

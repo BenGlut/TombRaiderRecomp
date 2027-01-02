@@ -136,13 +136,14 @@ the screens from the start. Run them with `LEVELS="7 dump" tools/run/kit.sh <kit
   187,538, level 7 215,664 of 277,804; 0 decode evictions, 0 unknown dispatches. Sound underruns over the whole script run: 0, 1, 1, 1.
 - What stays native: of 34,314 textures that the reader finds, all are in the pack. The level dumps' names absent from the pack are joins of packed
   faces (checked on the disc), except four pictures whose palette as drawn matches no level file byte for byte although its visible colours do (bubble:
-  palettes 86 or 332; water tints: 548 and 598): the game changes some entries at run time. For 0.3.0: add those four pictures (read their palettes from video memory).
+  palettes 86 or 332; water tints: 548 and 598): the game changes some entries at run time. Done in 0.3.0: on the visible entries they equal the disc's palettes 88, 86, 582, 548 and 519, so the pack
+  names the five hashes as the game asks for them (tools/assets/tr1_textures.py, RUNTIME), 161 names over all levels.
+- Half size copies for far surfaces (Tomb Raider II has them at 128 + u/2, 128 + v/2): not here. 11 of 584, 6 of 523 and 10 of 563 rectangles of
+  levels 1, 2 and 7A resemble their would-be copy, and the level dumps ask for no such name (checked 2027-01-02).
 
 ## The 0.2.0 film take (2026-12-29, tools/run/take.sh)
 
 On BB8, `hero/take-0.2.0/` (not in git): `hd/` and `original/` f0000-f0449 (1280x720, same play), `sound.wav` (30 s), 8 `stills/`, `take.txt`.
-For 0.3.0: loading a save state of the emulator drops the HD textures until the level is loaded again (no `.hdres` file is written with this pack), so a
-player who loads a state sees the original pictures; the game's own save and load is not the same path (it loads the level again).
 
 ## The 0.1.0 proofs (2026-12-28, scripts on a Mac mini M6)
 

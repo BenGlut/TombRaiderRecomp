@@ -2,6 +2,14 @@
 
 Newest first. Versions follow `0.MINOR.PATCH`: MINOR for something new for the player, PATCH for corrections only.
 
+## 0.3.0 (2027-01-02)
+
+- HD textures stay after a save state is loaded: the original pictures came back until the next level load.
+- HD water bubbles and tinted water, drawn by the game with palettes it changes.
+- The shared engine of our latest ports.
+- The kits no longer carry the memory card files of the engine's own tests.
+- The HD pack is made again at the next start with the switch on.
+
 ## 0.2.0 (2026-12-29)
 
 - HD textures under water too: the game draws a tinted copy of each texture there, which the pack lacked.
