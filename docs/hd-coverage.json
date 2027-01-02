@@ -1,6 +1,6 @@
 {
  "version": "0.3.0",
- "where": "kit of 1856e1c, macOS, Mac mini M4, pack of 34,453 names; tools/run/kit.sh (update from 0.2.0), tools/run/levels.py 7 and 9 in that folder",
+ "where": "kit of 1856e1c, macOS, Mac mini M4, pack of 34,453 names; tools/run/kit.sh (update from 0.2.0), tools/run/levels.py 3, 4, 7 and 9 in that folder",
  "counter": "applied_draws",
  "scenes": {
   "start, title, load menu and the Caves after a load": [
@@ -14,6 +14,14 @@
   "level 9, Tomb of Tihocan, 10 s": [
    115266,
    173730
+  ],
+  "level 3, The Lost Valley, 10 s": [
+   130075,
+   185293
+  ],
+  "level 4, Tomb of Qualopec, 10 s": [
+   131243,
+   186922
   ]
  },
  "files": {
@@ -30,9 +38,9 @@
   "in the inventory, the dimmed picture of the game behind the items is the console's own screen, not a texture"
  ],
  "passes": {
-  "both": 34314,
+  "both": 34453,
   "first_only": 0,
-  "original": 4,
+  "original": 0,
   "why": ""
  }
 }

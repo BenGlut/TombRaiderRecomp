@@ -22,7 +22,7 @@ switch on: about 34,450 pictures, about 1.8 GB, about 10 minutes on a Mac mini M
 **Not tested or not there**
 
 No person has played it. The water bubbles and tints are in the pack under the names the game asks for, but no script saw them on screen. Of the
-levels, only 1, 7 and 9 were drawn with 0.3.0; cut scenes were not watched; a real controller is not tested; speed and sound were not measured on
+levels, only 1, 3, 4, 7 and 9 were drawn with 0.3.0; cut scenes were not watched; a real controller is not tested; speed and sound were not measured on
 Windows and Linux.
 
 **Disc:** Tomb Raider (USA) (Rev 6), SLUS-00152, with its `.cue` and all 57 `.bin` files.
