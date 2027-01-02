@@ -141,6 +141,18 @@ the screens from the start. Run them with `LEVELS="7 dump" tools/run/kit.sh <kit
 - Half size copies for far surfaces (Tomb Raider II has them at 128 + u/2, 128 + v/2): not here. 11 of 584, 6 of 523 and 10 of 563 rectangles of
   levels 1, 2 and 7A resemble their would-be copy, and the level dumps ask for no such name (checked 2027-01-02).
 
+## The 0.3.0 proofs (2027-01-02, kit of 1856e1c, engine 1acccd5c)
+
+- BB8 (M4), `UPDATE=<0.2.0 zip> SOAK=2 tools/run/kit.sh` (0.2.0 kit built again from its tag): same route 2,403,627 of 3,052,893 draws in HD before,
+  2,401,187 of 3,057,053 after; pack 34,314 -> 34,453; setup 176 s, old HD opening 563 s, update and new pack 647 s; 2.0 minutes, slowest minute
+  59.99, 0 sound gaps, 0 underruns; after a state load 364,113 of 427,407 draws replaced.
+- Same folder: New Game, CD music audible (661,689 samples of 30 s), 1 underrun at the start; level 7 216,384 of 278,724, level 9 115,266 of 173,730
+  (as 0.2.0: the new water pictures are not in these 10 s views). The bubble and tint pictures of the pack were looked at: right.
+- The three kits hold no memory card nor save state (the engine's test sources are there).
+- Windows (R2D2): built by `win_build.sh` (generate 118 s, build 155 s), started, title screens seen. GitHub's smoke test passed.
+- Linux (JARVIS): built in 603 s from a fresh Ubuntu 24.04, played to frame 6539, 100 % of instructions native (26 interpreted). The shared script
+  says "runs slowly, its code is not compiled" and exits 1 for a game with nothing to compile while it runs. Give it `CLICK_Y=781` for this window.
+
 ## The 0.2.0 film take (2026-12-29, tools/run/take.sh)
 
 On BB8, `hero/take-0.2.0/` (not in git): `hd/` and `original/` f0000-f0449 (1280x720, same play), `sound.wav` (30 s), 8 `stills/`, `take.txt`.

@@ -1,27 +1,19 @@
 {
- "version": "0.2.0",
- "where": "kit of d46f47c, macOS, Mac mini M4, pack of 34,314 names; tools/run/kit.sh (20-minute run; LEVELS=\"9 3 4 7\")",
+ "version": "0.3.0",
+ "where": "kit of 1856e1c, macOS, Mac mini M4, pack of 34,453 names; tools/run/kit.sh (update from 0.2.0), tools/run/levels.py 7 and 9 in that folder",
  "counter": "applied_draws",
  "scenes": {
   "start, title, load menu and the Caves after a load": [
-   2396523,
-   3045457
-  ],
-  "level 3, The Lost Valley, 10 s": [
-   129644,
-   184680
-  ],
-  "level 4, Tomb of Qualopec, 10 s": [
-   131673,
-   187538
+   2401187,
+   3057053
   ],
   "level 7, Palace Midas, 10 s": [
-   215664,
-   277804
+   216384,
+   278724
   ],
   "level 9, Tomb of Tihocan, 10 s": [
-   115230,
-   173684
+   115266,
+   173730
   ]
  },
  "files": {
@@ -32,7 +24,7 @@
  "left_out": [
   "the counter holds textured draws only: untextured shapes are not in it",
   "faces painted with one dot of a texture as a flat colour: nothing to redraw; most of the draws without HD (28 % of the textured polygons of one Caves frame, tools/study/prims.py, 0.1.0)",
-  "four pictures drawn with palettes that match no level file byte for byte, so the pack misses them: the water bubble sprite and three small tinted rectangles seen under water; their share of the draws was not counted",
+  "the water bubble and three water tints are in the pack under the palette names the game asks for, but were not on screen in the counted scenes",
   "films (FMV/*.FMV, MOVIES/*.STR): video, not textures",
   "MENU.FF (start menu that advertises other games, MDEC pictures) and CACKLOGO.RAW (a logo): not read",
   "in the inventory, the dimmed picture of the game behind the items is the console's own screen, not a texture"

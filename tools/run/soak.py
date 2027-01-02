@@ -38,11 +38,11 @@ while time.time() - start < minutes * 60:
         t1, f1 = time.time(), frame(); rates.append((f1 - f0) / (t1 - t0)); t0, f0 = t1, f1
         say(f'minute {len(rates)}: {rates[-1]:.2f} VBlanks a second, sound gaps {gaps() - g0}, life {life()}, Lara at {pos()}')
         shot(f'minute-{len(rates):02d}')
-put(1); look(); el = time.time() - start; a1 = heard()
+put(1); look(); el = time.time() - start; a1 = heard(); total = frame() - first
 was = call('hd_textures').get('applied_draws', 0); state('load'); frames(300)                          # the HD pack after a save state is loaded
 a = call('hd_textures'); frames(600); b = call('hd_textures')
 say(f"after a state load: {b.get('applied_draws', 0) - a.get('applied_draws', 0)} of {b.get('draw_queries', 0) - a.get('draw_queries', 0)} textured draws replaced")
-say(f'soak: {el / 60:.1f} min, {frame() - first} VBlanks, {(frame() - first) / el:.2f} a second on average, slowest minute {min(rates or [0]):.2f}, sound gaps {gaps() - g0}')
+say(f'soak: {el / 60:.1f} min, {total} VBlanks, {total / el:.2f} a second on average, slowest minute {min(rates or [0]):.2f}, sound gaps {gaps() - g0}')
 say(f'played {min(played, el) / 60:.1f} of {el / 60:.1f} minutes, {deaths} deaths, sound heard {(a1["host"] - a0.get("host", 0)) / 44100:.0f} s')
 print('audible samples during the soak:', {n: a1[n] - a0.get(n, 0) for n in a1})
 report(); print('ROUTE OK')
